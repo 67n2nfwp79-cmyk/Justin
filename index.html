@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Weg ins Kanzleramt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: eine Spalte, Kopf mit Werten, darunter jeweils eine Entscheidung */
+:root{--bg:#eef0ec;--card:#fff;--fg:#17201d;--mut:#55625d;--line:#cbd2cd;--acc:#1f4e43;--on:#fff;--gold:#b5851b;--bad:#a8322a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101614;--card:#19221f;--fg:#e8eeea;--mut:#9dada6;--line:#31403a;--acc:#7cc4ae;--on:#0c1411;--gold:#e0b355;--bad:#f08a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101614;--card:#19221f;--fg:#e8eeea;--mut:#9dada6;--line:#31403a;--acc:#7cc4ae;--on:#0c1411;--gold:#e0b355;--bad:#f08a80;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Georgia,serif;line-height:1.2;text-wrap:balance;margin:.3em 0}
+h1{font-size:2.1rem}.k{color:var(--gold);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:14px}
+button{display:block;width:100%;text-align:left;font:inherit;margin-top:10px;padding:12px 14px;background:var(--card);color:var(--fg);border:1px solid var(--acc);border-radius:4px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--acc);color:var(--on)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold)}
+button small{display:block;opacity:.8}
+input{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stats div{font-size:.85rem;font-variant-numeric:tabular-nums}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}.bar i.low{background:var(--bad)}
+.gg{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;color:var(--mut);font-size:.92rem}
+.seats{display:flex;flex-wrap:wrap;gap:3px;margin:12px 0}.seats i{width:9px;height:9px;border-radius:50%;background:var(--line)}.seats i.on{background:var(--acc)}
+
+:root{--sky1:#2b2a6b;--sky2:#e4627a;--sky3:#ffc15e}
+body{background:radial-gradient(circle at 10% 0,color-mix(in srgb,var(--sky2) 20%,transparent),transparent 40%),radial-gradient(circle at 100% 40%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 45%),var(--bg);min-height:100%}
+.hero{border-radius:16px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 65%,var(--sky3));position:relative}
+.hero svg{display:block;width:100%}.hero h1{position:absolute;top:10px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 3px 12px #0008;font-size:clamp(1.7rem,7vw,2.6rem)}
+.flag{transform-origin:left;animation:wave 1.4s ease-in-out infinite alternate}@keyframes wave{to{transform:skewY(9deg) scaleX(.9)}}
+.box{border-radius:14px;box-shadow:0 8px 24px #0002}
+button{border-width:2px;border-radius:12px;font-weight:700;transition:transform .15s,background .15s;animation:in .4s backwards}button small{font-weight:400}button:hover:not(:disabled){box-shadow:0 6px 18px #0004}
+@keyframes in{from{transform:translateY(14px);opacity:.3}}
+.icon{font-size:4rem;text-align:center;line-height:1.2;animation:pop .5s}@keyframes pop{from{transform:scale(.3) rotate(-20deg)}}
+.bar{height:11px}.bar i{background:linear-gradient(90deg,var(--acc),var(--gold));animation:grow .7s}.bar i.low{background:var(--bad);animation:grow .7s,blink 1s .7s infinite alternate}
+@keyframes grow{from{width:0}}@keyframes blink{to{opacity:.4}}
+.track{display:flex;gap:5px;margin:8px 0}.track i{flex:1;height:8px;border-radius:4px;background:var(--line)}.track i.on{background:var(--gold)}
+.news{background:#f6f1e4;color:#1b1914;padding:16px;border-radius:4px;font-family:Georgia,serif;box-shadow:0 10px 28px #0004;transform:rotate(-1deg);animation:spin .6s}
+.news b.m{display:block;text-align:center;border-bottom:3px double #1b1914;letter-spacing:.15em}.news h2{font-size:1.6rem}
+@keyframes spin{from{transform:rotate(360deg) scale(.1)}}
+.chip{display:inline-block;padding:3px 10px;margin:3px;border-radius:99px;font-weight:700;background:var(--acc);color:var(--on)}.chip.neg{background:var(--bad)}
+.hemi{display:block;width:100%;max-width:420px;margin:12px auto}
+.conf{position:fixed;top:-20px;width:9px;height:15px;pointer-events:none;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
+
+/* Staatlich-sachlicher Auftritt: Nachtblau, Papier, Schwarz-Rot-Gold */
+:root{--bg:#eceff3;--card:#fff;--fg:#101a2b;--mut:#55617a;--line:#d3d9e3;--acc:#14294d;--on:#fff;--gold:#8f6a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b111d;--card:#141d2e;--fg:#e9edf5;--mut:#9aa6bd;--line:#2a364e;--acc:#a9c1f0;--on:#0b111d;--gold:#f0c64a}}
+:root[data-theme="dark"]{--bg:#0b111d;--card:#141d2e;--fg:#e9edf5;--mut:#9aa6bd;--line:#2a364e;--acc:#a9c1f0;--on:#0b111d;--gold:#f0c64a}
+body{background:var(--bg);font-family:Inter,system-ui,sans-serif}
+main{max-width:760px;padding-bottom:130px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif}
+.top{display:flex;align-items:center;gap:12px;background:#0f1f3d;color:#fff;padding:14px 16px 18px;border-radius:10px;margin-bottom:16px;position:relative;overflow:hidden}
+.top::after,.dock::before{content:"";position:absolute;left:0;right:0;height:5px;background:linear-gradient(90deg,#000 33.3%,#d00000 0 66.6%,#ffce00 0)}.top::after{bottom:0}
+.top b{display:block;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase}.top span{font-size:.82rem;opacity:.75}
+.de{display:inline-block;flex:none;width:42px;height:27px;border-radius:3px;background:linear-gradient(#000 33.3%,#d00000 0 66.6%,#ffce00 0);box-shadow:0 0 0 1px #fff5}
+.top .de:last-child{margin-left:auto}
+.hero{border-radius:10px;background:linear-gradient(#0f1f3d,#385583 70%,#c9a66b)}
+.box{border-radius:10px;box-shadow:0 2px 10px #0f1f3d14}
+button{border:1px solid var(--line);border-radius:8px;font-weight:600;box-shadow:0 1px 3px #0f1f3d12;animation:none}
+button:hover:not(:disabled){background:var(--card);color:var(--fg);border-color:var(--acc);box-shadow:0 4px 14px #0f1f3d26}
+.opt{display:flex;gap:12px;align-items:flex-start}.opt::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border:2px solid var(--mut);border-radius:50%}
+.opt small{display:block}
+.opt[aria-pressed=true],.opt[aria-pressed=true]:hover:not(:disabled){background:var(--card);color:var(--fg);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.opt[aria-pressed=true]::before{border-color:var(--acc);background:radial-gradient(var(--acc) 45%,transparent 52%)}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);box-shadow:0 -6px 20px #0003;padding:17px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.dock::before{top:0}
+.dock button,.cta{max-width:728px;margin:0 auto;text-align:center;background:var(--acc);color:var(--on);border-color:var(--acc);font-size:1.05rem}
+.dock button:hover:not(:disabled),.cta:hover:not(:disabled){background:var(--acc);color:var(--on);filter:brightness(1.15)}
+.cta{margin-top:16px}
+.bar{height:6px}.bar i{background:var(--acc)}.bar i.low{background:var(--bad)}
+.k{display:flex;align-items:center;gap:8px}.k::before{content:"";width:24px;height:15px;background:linear-gradient(#000 33.3%,#d00000 0 66.6%,#ffce00 0);box-shadow:0 0 0 1px #8886}
+.news{transform:none;animation:in .4s;border-top:6px solid #0f1f3d}
+.chip{border-radius:5px;font-size:.85rem}
+</style>
+<style>
+/* Lagezentrum: dunkle Kommandozentrale, Glasflächen, Gold */
+:root,:root[data-theme="dark"],:root[data-theme="light"]{--bg:#070d1c;--card:#121d36;--fg:#eef2fb;--mut:#a3b0cc;--line:#2b3b61;--acc:#f2c14e;--on:#141005;--gold:#f2c14e;--bad:#ff6b62;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% -10%,#24427e,transparent 60%),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 48px),#070d1c}
+.top{background:linear-gradient(120deg,#16264a,#0c1530);border:1px solid var(--line)}
+.de{animation:wave2 2s ease-in-out infinite alternate}@keyframes wave2{to{transform:perspective(80px) rotateY(18deg)}}
+.box,.opt{background:linear-gradient(160deg,#182647,#0f1930);border:1px solid var(--line);box-shadow:0 10px 30px #0007,inset 0 1px #ffffff14}
+.opt[aria-pressed=true],.opt[aria-pressed=true]:hover:not(:disabled){background:linear-gradient(160deg,#3a3418,#1a2038);color:var(--fg);box-shadow:0 0 0 1px var(--acc),0 0 24px #f2c14e55}
+button:hover:not(:disabled){background:#1d2d54;color:var(--fg)}
+.dock{background:#0b1428ee}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;padding:14px 8px}
+.ring{width:min(100%,74px);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#ffffff18 0)}
+.ring b{width:76%;height:76%;border-radius:50%;background:#111b33;display:grid;place-items:center;font:700 1.25rem "Source Serif 4",serif}
+.rings small{display:block;margin-top:6px;font-size:.68rem;color:var(--mut);overflow-wrap:anywhere}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:330px;margin:10px auto}
+.map i{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font:700 .8rem Inter,sans-serif;font-style:normal;color:#07101f;animation:in .6s backwards}
+.banner{display:block;width:100%;border-radius:8px;margin-bottom:12px}
+.flash{border:1px solid var(--bad);border-radius:8px;overflow:hidden;margin-top:14px}.flash b{display:block;background:#b3151d;color:#fff;padding:5px 12px;letter-spacing:.15em}.flash p{margin:10px 12px}
+.timer{height:10px;background:#ffffff18;border-radius:5px;overflow:hidden}.timer i{display:block;height:100%;background:linear-gradient(90deg,#d00000,#ffce00)}
+</style>
+<style>
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px #000a;border-radius:16px;background:none}
+.hero h1{top:auto;bottom:0;padding:6px 8px 10px;background:linear-gradient(transparent,#050914 45%);font-size:clamp(1.6rem,7vw,2.8rem);letter-spacing:.02em;color:#fff}
+.banner{border-radius:12px;box-shadow:0 8px 22px #0008}
+.box{border-radius:16px;border-top-color:#f2c14e88}.opt{border-radius:14px}
+h2{font-size:1.65rem}
+.wv{animation:wv 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left}@keyframes wv{to{transform:skewY(7deg) scaleX(.92)}}
+.tw{animation:tw 1.6s infinite alternate}@keyframes tw{to{opacity:.2}}
+.beam{animation:bm 6s ease-in-out infinite alternate}@keyframes bm{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.rain{animation:rn .8s linear infinite}@keyframes rn{to{transform:translate(-25px,80px);opacity:0}}
+.water{animation:wa 3s linear infinite}@keyframes wa{to{transform:translateX(40px)}}
+.bob{animation:bb 1.5s ease-in-out infinite alternate}@keyframes bb{to{transform:translateY(-8px)}}
+.draw{stroke-dasharray:700;animation:dr 2s ease-out}@keyframes dr{from{stroke-dashoffset:700}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<style>
+#app>:not(.top){animation:slide .55s cubic-bezier(.2,.8,.2,1) backwards}#app>:nth-child(3){animation-delay:.07s}#app>:nth-child(4){animation-delay:.14s}#app>:nth-child(5){animation-delay:.21s}#app>:nth-child(6){animation-delay:.28s}#app>:nth-child(n+7){animation-delay:.35s}
+@keyframes slide{from{opacity:0;transform:translateY(28px) scale(.97)}}
+#app>.news{animation:whirl .8s cubic-bezier(.2,.8,.2,1) backwards}@keyframes whirl{from{opacity:0;transform:rotate(720deg) scale(.05)}}
+.dock{animation:up .4s}@keyframes up{from{transform:translateY(100%)}}
+.dock button:not(:disabled){animation:pulse 1.4s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #f2c14eaa}100%{box-shadow:0 0 0 14px #f2c14e00}}
+.cta{position:relative;overflow:hidden}.cta::after,.top::before{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,#fff7,transparent);animation:shine 3s infinite}@keyframes shine{40%,100%{left:120%}}
+.hemi circle{animation:seat .4s backwards}@keyframes seat{from{opacity:0;r:0}}
+.stamp{position:fixed;left:50%;top:42%;z-index:20;pointer-events:none;font:800 clamp(1.8rem,9vw,3.4rem) Inter,sans-serif;letter-spacing:.08em;padding:8px 20px;border:6px solid;border-radius:12px;white-space:nowrap;background:#070d1ce6;color:#5fe0a0;animation:stamp 1.9s forwards}.stamp.neg{color:#ff6b62}
+@keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) scale(4) rotate(-25deg)}20%,75%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-10deg)}100%{opacity:0;transform:translate(-50%,-80%) rotate(-10deg)}}
+.shake{animation:shake .5s}@keyframes shake{20%,60%{translate:-9px}40%,80%{translate:9px}}
+.flash b{animation:blink .6s infinite alternate}
+.dust{position:fixed;bottom:-10px;border-radius:50%;pointer-events:none;animation:rise linear infinite}@keyframes rise{to{transform:translate(40px,-110vh);opacity:0}}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:15;animation:boom 1.2s ease-out forwards}@keyframes boom{to{transform:translate(var(--x),var(--y));opacity:0}}
+.cloud{animation:drift 18s linear infinite}@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(460px)}}
+.car{animation:drive 6s linear infinite}@keyframes drive{from{transform:translateX(-60px)}to{transform:translateX(440px)}}
+.shoot{animation:shoot 5s ease-in infinite}@keyframes shoot{0%,70%{opacity:0;transform:translate(0,0)}72%{opacity:1}85%,100%{opacity:0;transform:translate(180px,70px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.dust,.spark,.stamp,.conf{display:none}}
+</style>
+<style>input{font-size:16px}input.bad{border:2px solid #ff4d43;background:#4a1218;box-shadow:0 0 0 3px #ff4d4355}.err{color:#ff8a82;font-weight:700;margin:8px 0 0}</style>
+<main id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.19/topojson.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.deu.min.js"></script>
+<script>
+const app=document.getElementById('app');
+const NAMES={z:'Zustimmung',k:'Koalitionsfrieden',h:'Haushalt',d:'Demokratie'};
+const THEMES=[['Klima und Energie',{z:4,h:-4}],['Wirtschaft und Arbeit',{z:3,h:5}],['Bildung',{z:5,h:-5}],['Soziale Sicherheit',{z:7,h:-9}],['Innere Sicherheit',{z:4,h:-3}],['Bürgerbeteiligung',{z:2,d:8}]];
+const PARTNERS=[['Grüne Zukunft',110,62,'Verlangt Tempo beim Klimaschutz.'],['Liberale Mitte',75,48,'Achtet streng auf das Geld. Knappe Mehrheit.'],['Soziales Bündnis',140,55,'Will höhere Sozialausgaben.'],['Kleine Freie Liste',30,80,'Pflegeleicht, aber reicht die Zahl?']];
+const OWN=245;
+/* Ereignis: Titel, Text, Grundgesetz-Wissen, Optionen [Label, Effekte, Folge, istGesetz] */
+const EV=[
+['Die Haushaltslücke','Im Etat fehlen Milliarden.','Das Budgetrecht liegt beim Bundestag (Art. 110 GG).',[['Ausgaben kürzen',{h:14,z:-9,k:-4},'Die Kasse erholt sich, Verbände protestieren.',1],['Steuern für Spitzenverdiener erhöhen',{h:11,z:2,k:-12},'Dein Partner murrt hörbar.',1],['Mehr Schulden machen',{h:-12,z:4},'Kurz ist Ruhe. Die Schuldenbremse (Art. 115) setzt enge Grenzen.',1]]],
+['Kritische Zeitung','Eine Redaktion deckt Fehler in deinem Ministerium auf.','Die Pressefreiheit ist durch Art. 5 GG geschützt.',[['Fehler zugeben und aufklären',{d:9,z:3,k:-3},'Offenheit zahlt sich aus.'],['Schweigen und aussitzen',{z:-7,d:-3},'Die Geschichte läuft wochenlang.'],['Druck auf die Redaktion ausüben',{d:-22,z:-10,k:-8},'Der Skandal wird viel größer.']]],
+['Hochwasser','Ganze Landkreise stehen unter Wasser.','Katastrophenschutz ist zuerst Ländersache. Der Bund hilft (Art. 35 GG).',[['Großes Hilfspaket',{z:10,h:-13},'Die Hilfe kommt an.',1],['Gezielte Soforthilfe mit den Ländern',{z:4,h:-6,k:3},'Solide und abgestimmt.'],['Auf die Länder verweisen',{z:-13,h:2},'Das wirkt kalt.']]],
+['Streit in der Koalition','Dein Partner droht offen mit dem Ausstieg.','Der Kanzler bestimmt die Richtlinien der Politik (Art. 65 GG).',[['Kompromiss im Koalitionsausschuss',{k:15,z:-3,h:-3},'Mühsam, aber es hält.'],['Machtwort sprechen',{k:-14,z:6},'Du wirkst stark, der Partner gekränkt.'],['Dem Partner nachgeben',{k:19,z:-8,h:-6},'Frieden zu einem hohen Preis.']]],
+['Großdemonstration','Hunderttausende protestieren gegen deine Politik.','Versammlungsfreiheit ist ein Grundrecht (Art. 8 GG).',[['Das Gespräch suchen',{d:7,z:6,k:-4},'Du hörst zu und änderst Details.'],['Beim Kurs bleiben und ihn erklären',{z:-4,k:4},'Der Protest ebbt langsam ab.'],['Demonstrationen pauschal verbieten',{d:-25,z:-9},'Gerichte kippen das Verbot.']]],
+['Wahlrecht für alle verständlich','Ein Bürgerrat schlägt mehr Beteiligung vor.','Alle Staatsgewalt geht vom Volke aus (Art. 20 GG).',[['Bürgerräte fest einführen',{d:12,h:-4,z:3},'Das Vertrauen wächst.',1],['Vorschläge prüfen lassen',{d:2},'Viel Papier, wenig Wirkung.'],['Ignorieren',{d:-8,z:-4},'Die Beteiligten sind enttäuscht.']]],
+['Desinformation im Netz','Gefälschte Videos kursieren kurz vor Landtagswahlen.','Meinungsfreiheit gilt, hat aber gesetzliche Schranken (Art. 5 GG).',[['Medienbildung und Faktenprüfung fördern',{d:10,h:-6},'Wirkt langsam, aber nachhaltig.'],['Klare Plattformregeln mit Richterkontrolle',{d:6,k:-4,z:3},'Ein ausgewogenes Gesetz.',1],['Regierung entscheidet, was gelöscht wird',{d:-18,z:-4},'Das gilt als Zensur.']]],
+['Urteil aus Karlsruhe','Das Verfassungsgericht kippt eines deiner Gesetze.','Seine Entscheidungen binden alle Staatsorgane.',[['Urteil umsetzen und nachbessern',{d:9,h:-4,z:2},'So funktioniert der Rechtsstaat.',1],['Das Gericht öffentlich angreifen',{d:-17,z:-5},'Juristen schlagen Alarm.'],['Gesetz still fallen lassen',{k:-9,z:-4},'Dein Partner fühlt sich übergangen.']]],
+['Wirtschaftsflaute','Firmen melden Kurzarbeit an.','Gesetze beschließt der Bundestag, der Bundesrat wirkt mit (Art. 77 GG).',[['Investitionsprogramm',{z:7,h:-11},'Aufträge kommen zurück.',1],['Bürokratie abbauen',{h:5,z:2,k:-5},'Ein stiller Erfolg.',1],['Abwarten',{z:-9,h:-4},'Die Flaute zieht sich.']]],
+['Schulen am Limit','Es fehlen Lehrkräfte und Räume.','Bildung ist vor allem Sache der Länder.',[['Bund-Länder-Pakt aushandeln',{z:8,h:-9,d:3},'Zäh verhandelt, gut gelöst.',1],['Nur Sonntagsreden halten',{z:-8},'Eltern merken das.'],['Private Spenden einwerben',{z:-2,h:2,k:3},'Ein Tropfen auf den heißen Stein.']]]];
+EV.push(...[["Pflegenotstand", "In vielen Heimen fehlt Personal.", "Deutschland ist ein sozialer Bundesstaat (Art. 20 GG).", [["Löhne in der Pflege anheben", {"z": 8, "h": -10}, "Mehr Menschen bleiben im Beruf.", 1], ["Fachkräfte aus dem Ausland anwerben", {"z": 2, "h": -3, "k": -4}, "Erste Entlastung kommt an.", 1], ["Eine Kommission einsetzen", {"z": -7, "k": 3}, "Die Betroffenen fühlen sich vertröstet."]]], ["Wohnungsnot", "Die Mieten in den Städten explodieren.", "Eigentum verpflichtet (Art. 14 GG).", [["Sozialen Wohnungsbau fördern", {"z": 9, "h": -11}, "Die ersten Kräne drehen sich.", 1], ["Baurecht vereinfachen", {"z": 4, "h": 2, "k": -5}, "Es geht langsam voran.", 1], ["Dem Markt vertrauen", {"z": -9, "h": 3, "k": 3}, "Mietervereine sind empört."]]], ["Bahnchaos", "Züge fallen reihenweise aus.", "Der Bund trägt Verantwortung für die Schienenwege (Art. 87e GG).", [["Milliarden ins Netz stecken", {"z": 7, "h": -12}, "Die Sanierung beginnt.", 1], ["Führung austauschen", {"z": 3, "k": -4}, "Ein Signal, aber kein neues Gleis."], ["Auf Geduld setzen", {"z": -8}, "Der Spott ist groß."]]], ["Spendenaffäre", "Ein Minister deiner Partei nahm fragwürdige Spenden an.", "Parteien müssen über ihre Finanzen öffentlich Rechenschaft geben (Art. 21 GG).", [["Minister entlassen", {"d": 9, "z": 4, "k": -4}, "Du zeigst klare Kante."], ["Untersuchung abwarten", {"d": -3, "z": -5}, "Der Verdacht bleibt hängen."], ["Die Sache vertuschen", {"d": -20, "z": -10, "k": -8}, "Alles kommt ans Licht."]]], ["Cyberangriff", "Hacker legen Server von Behörden lahm.", "Das Fernmeldegeheimnis schützt Art. 10 GG.", [["IT-Sicherheit massiv ausbauen", {"z": 4, "d": 4, "h": -9}, "Die Systeme werden robuster.", 1], ["Überwachung ohne Richter erlauben", {"d": -18, "z": 2, "k": -6}, "Bürgerrechtler ziehen vor Gericht."], ["Nur Notreparaturen", {"z": -6, "h": -2}, "Der nächste Angriff kommt bestimmt."]]], ["Bauernproteste", "Traktoren blockieren das Regierungsviertel.", "Vereinigungen zum Schutz der Interessen sind garantiert (Art. 9 GG).", [["Kürzungen zurücknehmen", {"z": 6, "h": -9, "k": -4}, "Die Traktoren rollen heim.", 1], ["Runden Tisch einberufen", {"d": 6, "z": 3, "h": -2}, "Ein Kompromiss zeichnet sich ab."], ["Hart bleiben", {"h": 4, "z": -9}, "Die Wut bleibt."]]], ["Wahlalter 16", "Soll man den Bundestag schon mit 16 wählen dürfen?", "Das Wahlalter 18 steht in Art. 38 GG. Eine Änderung braucht zwei Drittel in Bundestag und Bundesrat.", [["Mit der Opposition um zwei Drittel werben", {"d": 9, "z": 2, "k": -5}, "Die Debatte belebt das Land, die Mehrheit steht noch aus."], ["Eine Jugendbefragung starten", {"d": 5, "h": -2, "z": 2}, "Junge Menschen fühlen sich gehört."], ["Das Thema abräumen", {"d": -3, "k": 3}, "Die Jugendverbände sind enttäuscht."]]], ["Lobbyvorwürfe", "Verbände sollen an Gesetzestexten mitgeschrieben haben.", "Abgeordnete sind Vertreter des ganzen Volkes (Art. 38 GG).", [["Lobbyregister verschärfen", {"d": 11, "z": 4, "k": -6}, "Mehr Licht im Berliner Betrieb.", 1], ["Freiwillige Regeln vereinbaren", {"d": 1, "k": 2}, "Kritiker nennen das zahnlos."], ["Alles zurückweisen", {"d": -9, "z": -6}, "Das Misstrauen wächst."]]], ["Rentendebatte", "Die Rentenkasse gerät unter Druck.", "Der Bund zahlt hohe Zuschüsse an die Rentenversicherung (Art. 120 GG).", [["Rentenalter anheben", {"h": 13, "z": -12, "k": -3}, "Unpopulär, aber die Zahlen bessern sich.", 1], ["Zuschüsse erhöhen", {"z": 8, "h": -13}, "Die Rechnung kommt später.", 1], ["Reformpaket mit Opposition suchen", {"d": 5, "h": 4, "k": -7}, "Breiter Konsens, mühsam erkämpft.", 1]]], ["Energiepreisschock", "Heizen wird plötzlich sehr teuer.", "Der Staat darf nur mit gesetzlicher Grundlage Geld ausgeben.", [["Preisdeckel für alle", {"z": 11, "h": -15}, "Große Erleichterung, großes Loch.", 1], ["Gezielte Hilfe für Ärmere", {"z": 4, "h": -6, "d": 3}, "Treffsicher und bezahlbar.", 1], ["Zum Sparen aufrufen", {"z": -10, "h": 2}, "Viele fühlen sich allein gelassen."]]], ["Bundesrat blockiert", "Die Länder stoppen dein wichtigstes Vorhaben.", "Der Vermittlungsausschuss sucht Kompromisse (Art. 77 GG).", [["Vermittlungsausschuss anrufen", {"d": 6, "k": -3, "z": 2}, "Man trifft sich in der Mitte."], ["Den Ländern Geld anbieten", {"z": 4, "h": -9}, "Die Zustimmung ist erkauft."], ["Die Länder beschimpfen", {"d": -8, "z": -4, "k": -3}, "Die Fronten verhärten sich."]]], ["Hass gegen Kommunalpolitiker", "Bürgermeisterinnen und Bürgermeister werden bedroht.", "Die Gemeinden haben das Recht auf Selbstverwaltung (Art. 28 GG).", [["Schutz und Beratung finanzieren", {"d": 10, "z": 3, "h": -6}, "Viele machen weiter."], ["Strafrecht gezielt verschärfen", {"d": 5, "z": 4, "k": -3}, "Ein klares Zeichen.", 1], ["Als Ländersache abtun", {"d": -9, "z": -4}, "Erste Amtsträger geben auf."]]], ["Dienstwagenaffäre", "Du hast den Dienstwagen privat genutzt.", "Auch die Regierung ist an Recht und Gesetz gebunden (Art. 20 GG).", [["Entschuldigen und zurückzahlen", {"d": 5, "z": 2}, "Nach drei Tagen ist Ruhe."], ["Auf Mitarbeiter schieben", {"d": -8, "z": -8, "k": -3}, "Das glaubt dir niemand."]]], ["Künstliche Intelligenz", "KI verändert Arbeit und Wahlkämpfe.", "Die Menschenwürde ist unantastbar (Art. 1 GG).", [["Weiterbildung fördern", {"z": 7, "h": -8}, "Beschäftigte schöpfen Hoffnung.", 1], ["Kennzeichnungspflicht für KI-Inhalte stärken", {"d": 8, "k": -3}, "Täuschungen werden schwerer.", 1], ["Nichts regeln", {"h": 2, "d": -6, "z": -4}, "Gefälschtes verbreitet sich."]]], ["Olympia-Bewerbung", "Eine Stadt will die Spiele holen.", "Volksentscheide gibt es vor allem in Ländern und Kommunen.", [["Bürger vor Ort abstimmen lassen", {"d": 10, "z": 3, "h": -2}, "Die Entscheidung hat Rückhalt."], ["Bewerbung großzügig fördern", {"z": 6, "h": -11}, "Vorfreude und hohe Kosten.", 1], ["Absagen", {"h": 5, "z": -5, "k": 2}, "Sportfans sind traurig."]]], ["Koalitionsleck", "Vertrauliche Pläne stehen in der Presse.", "Journalisten dürfen ihre Quellen schützen.", [["Intern das Vertrauen klären", {"k": 11, "z": -2}, "Man rauft sich zusammen."], ["Den Partner öffentlich beschuldigen", {"k": -16, "z": -3}, "Der Streit eskaliert."], ["Redaktion durchsuchen lassen wollen", {"d": -20, "z": -7}, "Ein schwerer Angriff auf die Pressefreiheit."]]], ["Ärztemangel auf dem Land", "Praxen schließen, Wege werden weit.", "Der Bund will gleichwertige Lebensverhältnisse (Art. 72 GG).", [["Landarztprogramm finanzieren", {"z": 8, "h": -8}, "Neue Praxen öffnen.", 1], ["Telemedizin ausbauen", {"z": 4, "h": -4}, "Hilft vielen, nicht allen.", 1], ["Zuständigkeit weiterreichen", {"z": -8, "k": 2}, "Die Dörfer fühlen sich vergessen."]]]]);
+const GTA=['GTA-6-Fieber','Plötzlich melden sich auffällig viele Menschen krank. Die Wirtschaft klagt: Alle spielen GTA 6!','Bei Krankheit wird der Lohn bis zu sechs Wochen weitergezahlt (Entgeltfortzahlungsgesetz). Blaumachen ist nicht erlaubt.',
+[['Attest ab dem ersten Tag vorschreiben',{h:6,z:-9,k:-4},'Die Wartezimmer sind voll, der Ärger ist groß.',1],['Mit Gewerkschaften und Firmen reden',{d:6,z:4,h:-2},'Gleittage und Vertrauen senken die Zahl der Ausfälle.'],['Einen nationalen Zockertag ausrufen',{z:11,h:-11,k:-6},'Das Netz feiert dich, die Wirtschaft nicht.'],['Alle Kranken öffentlich verdächtigen',{z:-10,d:-7},'Wer wirklich krank ist, ist empört.']]];
+EV.push(GTA);
+let S,level='n';
+const LV={l:{n:'Leicht',t:'Gute Startwerte, Fehler wiegen weniger, 25 % reichen zur Wiederwahl.',s:15,m:.7,win:25},
+n:{n:'Normal',t:'Ausgewogen. 30 % reichen zur Wiederwahl.',s:0,m:1,win:30},
+s:{n:'Schwer',t:'Knappe Werte, Fehler wiegen schwer, 34 % nötig.',s:-10,m:1.35,win:34}};
+const ICON=['💶','📰','🌊','⚡','📣','🗳️','📱','⚖️','🏭','🏫'];EV.forEach((e,i)=>e[4]=ICON[i]);
+const SYM={z:'❤️',k:'🤝',h:'💰',d:'🕊️'};
+function confetti(){for(let i=0;i<70;i++){const c=document.createElement('div');c.className='conf';c.style.cssText=`left:${Math.random()*98}%;background:hsl(${Math.random()*360},85%,60%);animation-delay:${Math.random()}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
+const rnd=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const clamp=v=>Math.max(0,Math.min(100,v));
+const apply=e=>{for(const k in e)S[k]=clamp(S[k]+Math.round(e[k]<0?e[k]*LV[S.lv].m:e[k]))};
+function el(html){document.querySelector('.dock')?.remove();app.innerHTML='<header class="top"><i class="de" role="img" aria-label="Deutschlandflagge"></i><div><b>Bundesrepublik Deutschland</b><span>Kanzleramt · Das Demokratiespiel</span></div><i class="de" aria-hidden="true"></i></header>'+html;drawMap();countUp();scrollTo(0,0)}
+function choose(items,done,need=1,label='Entscheidung bestätigen',pre=[]){
+const sel=[...pre],d=document.createElement('div');d.className='dock';const ok=document.createElement('button');d.appendChild(ok);
+const upd=()=>{bs.forEach((b,i)=>b.setAttribute('aria-pressed',sel.includes(i)));ok.disabled=sel.length<need;ok.textContent=ok.disabled?(need>1?`Noch ${need-sel.length} auswählen`:'Bitte eine Option auswählen'):'✓ '+label};
+const bs=items.map((it,i)=>{const b=btn('<span>'+it[0]+(it[1]?'<small>'+it[1]+'</small>':'')+'</span>',()=>{const p=sel.indexOf(i);if(need>1&&p>=0)sel.splice(p,1);else{if(sel.length>=need)sel.shift();sel.push(i)}upd()});b.className='opt';return b});
+ok.onclick=()=>done(sel);app.after(d);upd()}
+function btn(label,fn,sub){const b=document.createElement('button');b.className='cta';b.innerHTML=label+(sub?'<small>'+sub+'</small>':'');b.onclick=()=>fn(b);app.appendChild(b);return b}
+const stats=()=>'<div class="box rings">'+Object.keys(NAMES).map(k=>`<div><div class="ring" style="--v:${S[k]};--c:${S[k]<30?'#ff6b62':{z:'#f2c14e',k:'#5fd0a5',h:'#6fb1ff',d:'#c99bff'}[k]}"><b>${S[k]}</b></div><small>${k=='k'?'Koalition':NAMES[k]}</small></div>`).join('')+'</div>';
+// Schematische Kachelkarte: Kürzel, Spalte, Zeile, Neigung
+const LAND=[['SH',3,1,0],['MV',4,1,-4],['HB',2,2,3],['HH',3,2,5],['NI',2,3,-2],['BB',4,3,-3],['BE',4,2,4],['NW',1,3,1],['ST',3,3,-6],['HE',2,4,0],['TH',3,4,-7],['SN',4,4,-5],['RP',1,4,-1],['SL',1,5,-3],['BW',2,5,2],['BY',3,5,6]];
+function map(){return '<div class="box"><div class="k">Stimmung in den 16 Ländern</div><div class="geo"><div class="map">'+LAND.map((l,i)=>{const v=clamp(S.z+l[3]*2+Math.round(Math.sin(i*7+S.i*3)*8));return `<i style="grid-column:${l[1]};grid-row:${l[2]};background:hsl(${Math.round(Math.max(0,Math.min(1,(v-20)/50))*120)},65%,62%);animation-delay:${i*30}ms" title="${l[0]}: ${v}">${l[0]}</i>`}).join('')+'</div></div><small>Grün: Rückhalt. Rot: Unmut. Die Stimmungswerte sind erfunden.</small></div>'}
+const GEO=[['SH',/schleswig/],['MV',/mecklenburg/],['HB',/bremen/],['HH',/hamburg/],['NI',/niedersachsen|lower saxony/],['BB',/brandenburg/],['BE',/berlin/],['NW',/nordrhein|north rhine/],['ST',/anhalt/],['HE',/^hess/],['TH',/th(ü|u|ue)ring/],['SN',/^sachsen$|^saxony$/],['RP',/rhein.*pfalz|palatinate/],['SL',/saar/],['BW',/w(ü|u|ue)rttemberg/],['BY',/bayern|bavaria/]];
+// Echte Ländergrenzen; ohne geladene Kartendaten bleibt die Kachelkarte stehen
+function drawMap(){const box=app.querySelector('.geo');if(!box)return;try{
+const topo=Datamap.prototype.deuTopo,fc=topojson.feature(topo,topo.objects.deu);
+const path=d3.geo.path().projection(d3.geo.mercator().scale(1).translate([0,0]));
+const b=path.bounds(fc),k=380/(b[1][1]-b[0][1]),w=(b[1][0]-b[0][0])*k;
+path.projection(d3.geo.mercator().scale(k).translate([-b[0][0]*k+5,-b[0][1]*k+5]));
+const tiles=[...box.querySelectorAll('i')];let hits=0,labels='';
+const shapes=fc.features.map(f=>{const name=String(f.properties.name||''),g=GEO.find(x=>x[1].test(name.toLowerCase()));let col='#667';
+if(g){const t=tiles[LAND.findIndex(l=>l[0]===g[0])];col=t.style.backgroundColor;hits++;const c=path.centroid(f),dy=g[0]==='BB'?22:0;labels+=`<text x="${c[0]}" y="${c[1]+4+dy}">${g[0]}</text>`}
+return {name,svg:`<path d="${path(f)}" fill="${col}" stroke="#07101f" stroke-width="1"><title>${name}</title></path>`,small:/berlin|bremen|hamburg/i.test(name)}});
+if(hits<16)return;
+shapes.sort((a,b)=>a.small-b.small);
+box.innerHTML=`<svg viewBox="0 0 ${w+10} 390" role="img" aria-label="Deutschlandkarte mit Stimmung je Bundesland" style="display:block;width:100%;max-width:340px;margin:10px auto">${shapes.map(x=>x.svg).join('')}<g text-anchor="middle" style="font:700 11px Inter,sans-serif;fill:#07101f;pointer-events:none">${labels}</g></svg>`}catch(e){console.warn(e)}}
+/* ---- Illustrationen ---- */
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cloud=(y,d,k)=>`<g class="cloud" style="animation-delay:-${d}s"><g transform="translate(0 ${y}) scale(${k})" fill="#fff" opacity=".16"><circle cx="20" cy="10" r="12"/><circle cx="38" cy="4" r="16"/><circle cx="57" cy="11" r="11"/><rect x="16" y="9" width="46" height="13" rx="6"/></g></g>`;
+const car=(y,d,col)=>`<g class="car" style="animation-delay:-${d}s"><g transform="translate(0 ${y})"><rect y="5" width="34" height="9" rx="3" fill="${col}"/><path d="M7 5l5-6h11l6 6z" fill="${col}"/><circle cx="8" cy="15" r="3.5" fill="#aab"/><circle cx="26" cy="15" r="3.5" fill="#aab"/><circle cx="34" cy="9" r="2" fill="#fff3a0"/></g></g>`;
+const shoot='<path class="shoot" d="M30 20l34 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/>';
+function stamp(text,bad){const d=document.createElement('div');d.className='stamp'+(bad?' neg':'');d.textContent=text;document.body.appendChild(d);setTimeout(()=>d.remove(),1950);if(bad){app.classList.remove('shake');void app.offsetWidth;app.classList.add('shake')}}
+function fireworks(){if(calm())return;for(let b=0;b<7;b++)setTimeout(()=>{const x=15+Math.random()*70,y=10+Math.random()*45,h=Math.random()*360;for(let i=0;i<28;i++){const p=document.createElement('div'),a=i/28*6.283,R=60+Math.random()*60;p.className='spark';p.style.cssText=`left:${x}%;top:${y}%;background:hsl(${h},95%,65%);--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px`;document.body.appendChild(p);setTimeout(()=>p.remove(),1300)}},b*450)}
+// Zahlen und Ringe zählen vom alten zum neuen Wert
+let shown={};
+function countUp(){app.querySelectorAll('.ring').forEach((el,i)=>{const to=+el.style.getPropertyValue('--v'),from=shown[i]??0;shown[i]=to;if(calm())return;const t0=performance.now(),b=el.firstChild;(function step(t){const q=Math.min(1,Math.max(0,(t-t0)/900)),v=Math.round(from+(to-from)*q);el.style.setProperty('--v',v);b.textContent=v;if(q<1&&el.isConnected)requestAnimationFrame(step)})(t0)})}
+for(let i=0;i<22;i++){const d=document.createElement('div'),z=2+i%3*2;d.className='dust';d.style.cssText=`left:${i*47%100}%;width:${z}px;height:${z}px;background:${['#ffce00','#ff6b62','#cfe0ff'][i%3]};opacity:.35;animation-duration:${11+i%7*2}s;animation-delay:-${i*1.7}s`;document.body.appendChild(d)}
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const flag=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect width="3" height="80" fill="#dfe5f2"/><g class="wv"><path fill="#111" d="M3 2q12-6 24 0t24 0v10q-12 6-24 0t-24 0z"/><path fill="#d00000" d="M3 12q12-6 24 0t24 0v10q-12 6-24 0t-24 0z"/><path fill="#ffce00" d="M3 22q12-6 24 0t24 0v10q-12 6-24 0t-24 0z"/></g></g>`;
+const sky=(id,a,b,c)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".65" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect width="400" height="240" fill="url(#${id})"/>`+rep(35,i=>`<circle class="tw" style="animation-delay:${i%7*.3}s" cx="${i*97%400}" cy="${i*41%90}" r="${i%3?.8:1.4}" fill="#fff"/>`);
+const city=(y,col,seed)=>rep(15,i=>{const h=20+(i*37+seed*13)%45,x=i*28-4;return `<rect x="${x}" y="${y-h}" width="25" height="${h+80}" fill="${col}"/>`+rep(3,j=>(i+j+seed)%3?`<rect x="${x+5+j*6}" y="${y-h+7+(i+j)%3*8}" width="3" height="5" fill="#ffd978" opacity=".8"/>`:'')});
+function hero(){const beam=(x,d)=>`<path class="beam" style="transform-origin:${x}px 220px;animation-delay:${d}s" d="M${x} 220L${x-35} -20h70z" fill="#cfe0ff" opacity=".1"/>`;
+return `<div class="hero"><svg viewBox="0 0 400 240" role="img" aria-label="Parlamentsgebäude mit Deutschlandflaggen">${sky('hs','#050a1c','#22386e','#d98a5b')}${beam(60,0)}${beam(340,-3)}${city(185,'#16254a',2)}
+<path d="M148 118a52 52 0 0 1 104 0z" fill="#9fd4ee" opacity=".55"/>${rep(7,i=>`<path d="M${158+i*14} 118Q${172+i*9.4} 66 200 66" fill="none" stroke="#e8f7ff" opacity=".6"/>`)}
+<rect x="62" y="118" width="276" height="14" fill="#e9dcc0"/><rect x="70" y="132" width="260" height="68" fill="#b7a78a"/>${rep(16,i=>`<rect x="${77+i*16}" y="140" width="7" height="52" rx="3" fill="${i>4&&i<11?'#ffdf8a':'#4b4360'}"/>`)}
+<path d="M140 132l60-26 60 26z" fill="#f4e9cf"/>${rep(6,i=>`<rect x="${148+i*20}" y="132" width="6" height="68" fill="#f4e9cf"/>`)}
+<path d="M52 200h296l12 10H40z" fill="#d8caa9"/><rect y="210" width="400" height="30" fill="#0a1226"/>${rep(60,i=>`<circle cx="${i*7+3}" cy="${222+i*13%11}" r="4" fill="#050914"/>`)}
+${flag(24,128,1.1)}${flag(318,128,1.1)}${flag(199,20,.65)}${cloud(30,2,1)}${cloud(62,11,.7)}${shoot}${car(218,1,'#d00000')}${car(220,4,'#ffce00')}</svg><h1>Weg ins Kanzleramt</h1></div>`}
+const SCENE=[[/Hochwasser/,'flood'],[/Haushalt|Rente|Spenden|Energie|Wirtschaft|Lobby|Dienstwagen/,'money'],[/Zeitung|Leck|Desinformation|Cyber|Intelligenz|GTA/,'screen'],[/demonstration|Bauern|Hass|Streit|Beteiligung|Wahlrecht|Wahlalter/i,'crowd'],[/Urteil|Bundesrat/,'court'],[/Pflege|Ärzte/,'health'],[/Bahn/,'rail'],[/Wohn|Schulen|Olympia/,'build']];
+function banner(n){const title=EV[n]&&S&&S.i<8?EV[n][0]:'';const t=(SCENE.find(x=>x[0].test(title))||[0,'city'])[1];
+const C={flood:['#101c2e','#3b5873','#8aa5b5'],money:['#07231f','#17604c','#d6b35a'],screen:['#12082e','#41237a','#c0549a'],crowd:['#2a0d1c','#8a2f3d','#f0a35a'],court:['#1a0f2e','#7a1f3a','#d9906a'],health:['#06243a','#14708a','#a8e0d5'],rail:['#161a2c','#4a557a','#e0a070'],build:['#0b2347','#3a6ea8','#f3c98b'],city:['#08122b','#2b4585','#d98a5b']}[t];
+let f='';
+if(t==='flood')f=rep(50,i=>`<path class="rain" style="animation-delay:-${i%9*.11}s" d="M${i*37%410} ${i*23%90}l-4 12" stroke="#cfe6ff" opacity=".6"/>`)+'<path d="M60 150l32-26 32 26v30H60zM270 156l28-22 28 22v30h-56z" fill="#26202c"/>'+rep(3,r=>`<path class="water" style="animation-delay:-${r}s" d="M-40 ${158+r*13}q20-9 40 0${' t40 0'.repeat(11)}V240H-40z" fill="${['#2e7191','#235a7a','#173f5c'][r]}"/>`);
+if(t==='money')f=rep(5,i=>rep(3+i,j=>`<ellipse cx="${75+i*62}" cy="${178-j*11}" rx="23" ry="8" fill="#f2c14e" stroke="#8a6410" stroke-width="2"/>`))+'<path class="draw" d="M45 120L110 100 170 112 240 66 300 80 370 30" fill="none" stroke="#fff" stroke-width="4"/>';
+if(t==='screen')f=[[40,70,80],[140,45,120],[280,80,85]].map(([x,y,w],i)=>`<g class="bob" style="animation-delay:-${i}s"><rect x="${x}" y="${y}" width="${w}" height="${w*.68}" rx="7" fill="#0a0f22" stroke="#8fe8ff" stroke-width="3"/>${rep(4,j=>`<rect x="${x+10}" y="${y+12+j*12}" width="${(w-20)*(1-j*.18)}" height="5" fill="${j?'#7d8fd0':'#ff7ab0'}"/>`)}</g>`).join('');
+if(t==='crowd')f=rep(6,i=>`<g class="bob" style="animation-delay:-${i*.4}s"><path d="M${45+i*62} 170V${100+i%3*12}" stroke="#1b0c14" stroke-width="4"/><rect x="${20+i*62}" y="${75+i%3*12}" width="50" height="32" rx="3" fill="#f5ecd8"/><path d="M${27+i*62} ${86+i%3*12}h36m-36 10h24" stroke="#7a1f2c" stroke-width="4"/></g>`)+rep(45,i=>`<g fill="#1b0c14"><circle cx="${i*9.5}" cy="${160+i*17%26}" r="8"/><rect x="${i*9.5-9}" y="${168+i*17%26}" width="18" height="60" rx="8"/></g>`);
+if(t==='court')f='<path d="M90 90l110-48 110 48z" fill="#f1e6cf"/><rect x="90" y="90" width="220" height="10" fill="#cdbd9c"/>'+rep(6,i=>`<rect x="${104+i*36}" y="100" width="15" height="72" fill="#f1e6cf"/>`)+'<rect x="75" y="172" width="250" height="14" fill="#cdbd9c"/>';
+if(t==='health')f='<rect x="120" y="65" width="160" height="125" fill="#eef6f7"/><path d="M188 78h24v18h18v24h-18v18h-24v-18h-18V96h18z" fill="#1f9d63"/>'+rep(4,i=>`<rect x="${134+i*36}" y="150" width="22" height="22" fill="#4aa4bd"/>`)+'<path class="draw" d="M0 205h90l12-24 14 44 14-34 10 14h260" fill="none" stroke="#fff" stroke-width="3"/>';
+if(t==='rail')f='<path d="M190 130L40 240M210 130L360 240" stroke="#c9d0e0" stroke-width="5"/>'+rep(6,i=>`<path d="M${182-i*i*4} ${136+i*i*3}h${36+i*i*8}" stroke="#6b5846" stroke-width="${2+i}"/>`)+'<rect x="150" y="55" width="100" height="105" rx="35" fill="#e9eef6"/><rect x="166" y="72" width="68" height="35" rx="10" fill="#1a2542"/><path d="M152 122h96" stroke="#d00000" stroke-width="8"/><circle class="tw" cx="175" cy="142" r="7" fill="#ffe27a"/><circle class="tw" cx="225" cy="142" r="7" fill="#ffe27a"/>';
+if(t==='build')f=rep(3,i=>`<rect x="${45+i*85}" y="${105-i%2*30}" width="62" height="${90+i%2*30}" fill="#e8d3b0"/>`+rep(9,j=>`<rect x="${54+i*85+j%3*17}" y="${116-i%2*30+(j/3|0)*22}" width="10" height="13" fill="#35588a"/>`))+'<path d="M330 190V35M285 40h95M300 40v45" stroke="#ffce00" stroke-width="5" fill="none"/><rect class="bob" x="287" y="85" width="27" height="18" fill="#d00000"/>';
+if(t==='city')f=city(190,'#0a1124',n)+flag(185,55,1);
+return `<svg class="banner" viewBox="0 0 400 210" aria-hidden="true">${sky('s'+t,...C)}<circle cx="345" cy="38" r="18" fill="#ffe9ad" opacity=".9"/>${t==='city'?'':city(165,'#0000004d',3)}${f}<rect y="192" width="400" height="18" fill="#080d1c"/>${t==='flood'||t==='city'?'':flag(8,110,.9)}${cloud(18,n&7,.8)}${cloud(48,9,.55)}${shoot}${t==='flood'||t==='rail'?'':car(192,2,'#ff6b62')+car(193,5,'#6fb1ff')}</svg>`}
+// Kabinett
+const MIN=[['Finanzministerium',[['Dr. Hanna Kroll','Eiserne Sparerin: Haushalt +12, Zustimmung −4',{h:12,z:-4}],['Timo Berg','Spendabel und beliebt: Zustimmung +8, Haushalt −8',{z:8,h:-8}]]],
+['Innenministerium',[['Aylin Sommer','Bürgerrechtlerin: Demokratie +10, Koalition −4',{d:10,k:-4}],['Jörg Falk','Harter Kurs: Zustimmung +6, Demokratie −6',{z:6,d:-6}]]],
+['Kanzleramtsleitung',[['Mira Lenz','Vermittlerin: Koalition +12, Haushalt −3',{k:12,h:-3}],['Paul Dreyer','Medienprofi: Zustimmung +9, Koalition −5',{z:9,k:-5}]]]];
+function cabinet(n=0){if(n>=MIN.length){return start2()}const m=MIN[n];el(`<div class="k">Kabinettsbildung ${n+1} von 3</div><h2>Wer führt: ${m[0]}?</h2><div class="box gg">Die Minister werden auf Vorschlag des Kanzlers vom Bundespräsidenten ernannt (Art. 64 GG). Alle Personen sind erfunden.</div>${stats()}`);
+choose(m[1].map(p=>[p[0],p[1]]),sel=>{apply(m[1][sel[0]][2]);cabinet(n+1)},1,'Ernennung bestätigen')}
+// Eilmeldungen
+const FLASH=[['Rekord bei den Steuereinnahmen.',{h:9}],['Nationalteam gewinnt ein großes Turnier. Das Land feiert.',{z:7}],['Ein Minister verplappert sich im Interview.',{z:-6,k:-4}],['Rekordbeteiligung bei Kommunalwahlen.',{d:7}],['Ein Großkonzern streicht tausende Stellen.',{z:-6,h:-4}],['Interne Chats aus der Koalition werden bekannt.',{k:-9}]];
+// TV-Duell
+const TV=[['„Sie haben Ihre Versprechen gebrochen!“',[['Mit Fakten belegen, was erreicht wurde',6],['Den Gegner persönlich angreifen',-6],['Das Thema wechseln',-2]]],
+['„Das Land ist tief gespalten.“',[['Konkrete Angebote zum Dialog machen',6],['Der Opposition die Schuld geben',-3],['Das Problem bestreiten',-6]]],
+['„Wer soll das alles bezahlen?“',[['Offen vorrechnen, auch Unbequemes',5],['Alles gleichzeitig versprechen',-5],['Auswendig gelernte Floskel',-2]]]];
+let clock;
+function duel(n=0){if(n>=TV.length){S.duel=true;return election()}const q=TV[n],o=rnd(q[1]);el(`<div class="k">TV-Duell · Frage ${n+1} von 3</div>${banner(-1)}<div class="box"><p>Die Opposition greift an:</p><h2>${q[0]}</h2><div class="timer"><i id="t" style="width:100%"></i></div><small>15 Sekunden. Ohne Bestätigung wirkst du sprachlos.</small></div>`);
+const go=v=>{clearInterval(clock);apply({z:v});el(`<div class="k">Publikumsreaktion</div><h2>${v>0?'Starker Auftritt':'Das ging daneben'}</h2><p><span class="chip ${v<0?'neg':''}">Zustimmung ${v>0?'+':''}${v}</span></p>${stats()}`);btn('Weiter',()=>duel(n+1))};
+choose(o.map(x=>[x[0]]),sel=>go(o[sel[0]][1]),1,'Antwort senden');
+const end=Date.now()+15000;clearInterval(clock);clock=setInterval(()=>{const t=document.getElementById('t'),left=end-Date.now();if(!t)return clearInterval(clock);t.style.width=Math.max(0,left/150)+'%';if(left<=0)go(-5)},100)}
+const seats=n=>{const rows=[8,11,14,17],pts=[];rows.forEach((c,i)=>{for(let j=0;j<c;j++){const w=Math.PI*(1-j/(c-1)),R=55+i*22;pts.push([w,150+R*Math.cos(w),150-R*Math.sin(w)])}});pts.sort((a,b)=>b[0]-a[0]);const on=Math.round(n/630*50);
+return `<svg class="hemi" viewBox="20 20 260 140" role="img" aria-label="${n} von 630 Sitzen">`+pts.map((p,i)=>`<circle style="animation-delay:${i*25}ms;fill:var(${i<on?'--acc':'--line'})" cx="${p[1]}" cy="${p[2]}" r="7"/>`).join('')+`<text x="150" y="150" text-anchor="middle" style="fill:var(--fg);font:700 20px Georgia">${n}</text></svg>`};
+function start(){
+el(hero()+'<p>Gewinne die Wahl, schmiede eine Koalition und regiere eine Legislaturperiode. Fällt Zustimmung, Haushalt oder Demokratie auf 0, ist Schluss.</p><div class="box"><label for="n">Dein Name</label><input id="n" maxlength="30" placeholder="z. B. Alex Berger" enterkeyhint="done" autocomplete="off" required aria-describedby="ne"><p id="ne" class="err" role="alert" hidden>Bitte gib zuerst deinen Namen ein.</p></div><h2>Wähle die Schwierigkeit</h2>');
+const keys=Object.keys(LV);choose(keys.map(k=>[LV[k].n,LV[k].t]),sel=>{level=keys[sel[0]];const o=LV[level].s;const f=document.getElementById('n'),name=f.value.replace(/[<>&]/g,'').trim();if(!name){f.classList.add('bad');f.setAttribute('aria-invalid','true');document.getElementById('ne').hidden=false;f.blur();f.scrollIntoView({block:'center'});return}f.blur();S={z:42+o,k:60,h:50+o,d:60+o,i:0,themes:[],trust:false,lv:level,o,name};campaign()},1,'Bestätigen und Wahlkampf beginnen',[keys.indexOf(level)]);
+S=null;
+const f=document.getElementById('n');f.oninput=()=>{if(f.value.replace(/[<>&]/g,'').trim()){f.classList.remove('bad');f.removeAttribute('aria-invalid');document.getElementById('ne').hidden=true}};
+f.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();f.blur()}}}
+// Handy-Tastatur schließen, sobald man außerhalb des Eingabefelds tippt
+document.addEventListener('click',ev=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&ev.target!==a&&!ev.target.closest('label'))a.blur()});
+document.addEventListener('touchend',ev=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&!ev.target.closest('input,label,button'))a.blur()});
+function campaign(){el('<div class="k">Wahlkampf</div><h2>Wähle zwei Wahlversprechen</h2><p>Deine Partei heißt „Neue Mitte“. Alle Parteien im Spiel sind erfunden.</p>');
+choose(THEMES.map(t=>[t[0]]),sel=>{sel.forEach(i=>{S.themes.push(THEMES[i][0]);apply(THEMES[i][1])});coalition()},2,'Wahlprogramm bestätigen')}
+function coalition(){el(`<div class="k">Wahlabend</div><h2>Du bist stärkste Kraft, aber ohne Mehrheit</h2><p>Deine Partei hat ${OWN} von 630 Sitzen. Für die Kanzlerwahl brauchst du mindestens 316.</p>${seats(OWN)}<p>Mit wem verhandelst du?</p>`);
+choose(PARTNERS.map(p=>[`${p[0]} (${p[1]} Sitze)`,p[3]]),sel=>{const p=PARTNERS[sel[0]],n=OWN+p[1];if(n<316){el(`<h2>Keine Mehrheit</h2><p>Zusammen sind das nur ${n} Sitze. Eine Minderheitsregierung wagst du nicht.</p>`);btn('Neu verhandeln',coalition);return}S.partner=p[0];S.seats=n;S.k=clamp(p[2]+S.o);elect()},1,'Koalitionsvertrag unterzeichnen')}
+function elect(){setTimeout(()=>stamp('GEWÄHLT'),700);el(`<div class="k">Bundestag</div><h2>${S.name} ist zur Kanzlerin oder zum Kanzler gewählt</h2>${seats(S.seats)}<p>Koalition mit: ${S.partner}, ${S.seats} Sitze.</p><div class="box gg">Der Bundestag wählt den Kanzler auf Vorschlag des Bundespräsidenten (Art. 63 GG). Das Volk wählt ihn nicht direkt.</div>`);
+let seen=[];try{seen=JSON.parse(localStorage.getItem('seen'))||[]}catch(x){}
+let fresh=rnd(EV.filter(e=>!seen.includes(e[0])));if(fresh.length<8){fresh=fresh.concat(rnd(EV.filter(e=>seen.includes(e[0]))));seen=[]}
+S.events=fresh.filter(e=>e!==GTA).slice(0,7);S.events.splice(Math.floor(Math.random()*4),0,GTA);try{localStorage.setItem('seen',JSON.stringify(seen.concat(S.events.map(e=>e[0]))))}catch(x){}btn('Kabinett zusammenstellen',()=>cabinet())}
+function start2(){el(`<div class="k">Amtsantritt</div>${banner(-2)}<h2>Das Kabinett steht</h2><p>Jetzt beginnt die Arbeit.</p>${stats()}${map()}`);btn('Ins Kanzleramt einziehen',turn)}
+/* ---- Spätfolgen ---- Wahl: [Überschrift, Text, Effekte] */
+const LATE={
+'Mehr Schulden machen':['Die Zinsen steigen','Die neuen Schulden werden teuer.',{h:-9}],
+'Ausgaben kürzen':['Folgen der Kürzungen','Beratungsstellen und Vereine müssen schließen.',{z:-6}],
+'Druck auf die Redaktion ausüben':['Interne E-Mails aufgetaucht','Dein Druck auf die Redaktion ist nun belegt.',{d:-9,z:-8}],
+'Fehler zugeben und aufklären':['Ehrlichkeit wirkt nach','Umfragen zeigen wachsendes Vertrauen.',{z:7,d:4}],
+'Die Sache vertuschen':['Die Vertuschung fliegt auf','Ein Untersuchungsausschuss legt alles offen.',{d:-12,z:-14,k:-8}],
+'Untersuchung abwarten':['Neue Spendenbelege','Der Verdacht erhärtet sich.',{z:-6,d:-3}],
+'Milliarden ins Netz stecken':['Pünktlichere Züge','Die ersten sanierten Strecken sind fertig.',{z:9}],
+'Auf Geduld setzen':['Brücke gesperrt','Die aufgeschobene Sanierung rächt sich.',{z:-6,h:-7}],
+'Sozialen Wohnungsbau fördern':['Schlüsselübergabe','Tausende ziehen in neue Wohnungen.',{z:9}],
+'IT-Sicherheit massiv ausbauen':['Angriff abgewehrt','Die neuen Schutzsysteme halten stand.',{z:6,d:4}],
+'Nur Notreparaturen':['Der nächste Hackerangriff','Behörden sind tagelang offline.',{z:-8,h:-6}],
+'Überwachung ohne Richter erlauben':['Karlsruhe stoppt die Überwachung','Das Gesetz verletzt Grundrechte.',{z:-7,k:-6}],
+'Bürgerräte fest einführen':['Bürgerrat liefert','Ein breit getragener Vorschlag entsteht.',{d:8,z:5}],
+'Abwarten':['Die Flaute wird zur Krise','Weitere Betriebe schließen.',{h:-8,z:-6}],
+'Investitionsprogramm':['Die Konjunktur zieht an','Steuereinnahmen fließen zurück.',{h:9,z:4}],
+'Machtwort sprechen':['Der Partner vergisst nicht','Bei der nächsten Gelegenheit gibt es Widerstand.',{k:-8}],
+'Rentenalter anheben':['Die Rentenkasse atmet auf','Der Bundeshaushalt wird entlastet.',{h:9}],
+'Preisdeckel für alle':['Die Rechnung kommt','Die Energiehilfe reißt ein weiteres Loch.',{h:-8}],
+'Einen nationalen Zockertag ausrufen':['Zockertag mit Nachspiel','Andere Fangruppen fordern eigene Feiertage.',{k:-5,h:-4}]};
+/* ---- Grundgesetz-Quiz: Frage, richtige Antwort, zwei falsche, Erklärung ---- */
+const QUIZ=[
+['Wer wählt den Bundeskanzler?','Der Bundestag','Das Volk direkt','Der Bundesrat','Art. 63 GG: Der Bundestag wählt auf Vorschlag des Bundespräsidenten.'],
+['Was steht in Artikel 1 des Grundgesetzes?','Die Würde des Menschen ist unantastbar','Die Hauptstadt ist Berlin','Das Wahlalter ist 18','Der Schutz der Menschenwürde steht ganz am Anfang.'],
+['Wie lange dauert eine Wahlperiode des Bundestags normalerweise?','Vier Jahre','Fünf Jahre','Sechs Jahre','Art. 39 GG regelt die vier Jahre.'],
+['Wie sind Bundestagswahlen laut Grundgesetz?','Allgemein, unmittelbar, frei, gleich und geheim','Öffentlich und namentlich','Nur für Steuerzahler','Das sind die Wahlrechtsgrundsätze aus Art. 38 GG.'],
+['Wer kann eine Partei verbieten?','Das Bundesverfassungsgericht','Der Bundeskanzler','Die Polizei','Art. 21 GG: Nur das Gericht in Karlsruhe entscheidet.'],
+['Welcher Artikel schützt die Meinungs- und Pressefreiheit?','Artikel 5','Artikel 20','Artikel 67','Art. 5 GG schützt Meinung, Presse und Rundfunk.'],
+['Was braucht eine Änderung des Grundgesetzes?','Zwei Drittel in Bundestag und Bundesrat','Nur die Unterschrift des Kanzlers','Eine einfache Mehrheit im Bundestag','Art. 79 GG verlangt zwei Drittel.'],
+['Wie kann der Bundestag den Kanzler stürzen?','Indem er zugleich einen Nachfolger wählt','Durch eine Online-Petition','Durch Beschluss des Bundesrats','Das konstruktive Misstrauensvotum steht in Art. 67 GG.'],
+['Wer ist das Staatsoberhaupt Deutschlands?','Der Bundespräsident','Der Bundeskanzler','Die Bundestagspräsidentin oder der Bundestagspräsident','Der Bundespräsident ist Staatsoberhaupt, der Kanzler führt die Regierung.'],
+['Wer wirkt im Bundesrat mit?','Die Regierungen der Länder','Direkt gewählte Abgeordnete','Die Richter des Bundes','Art. 50 und 51 GG: Die Länder sind durch ihre Regierungen vertreten.']];
+function late(){const due=S.late.filter(l=>l.at<=S.i);if(!due.length)return false;const l=due[0];S.late.splice(S.late.indexOf(l),1);const before={...S};apply(l.fx);
+el(`<div class="k">Spätfolge</div>${banner(-1)}<div class="flash"><b>⛓ ${l.title.toUpperCase()}</b><p>${l.text}<br><small>Ausgelöst durch deine Entscheidung „${l.cause}“.</small></p></div><p>${chips(before)}</p>${stats()}`);btn('Weiter',turn);stamp('SPÄTFOLGE',Object.values(l.fx).some(v=>v<0));return true}
+const chips=b=>Object.keys(NAMES).filter(k=>S[k]!=b[k]).map(k=>`<span class="chip ${S[k]<b[k]?'neg':''}">${NAMES[k]} ${S[k]>b[k]?'+':''}${S[k]-b[k]}</span>`).join('');
+function quiz(){S.quizAt=S.i;const q=S.quiz.pop(),o=rnd([q[1],q[2],q[3]]);S.asked++;
+el(`<div class="k">Grundgesetz-Quiz ${S.asked} von 3</div>${banner(-1)}<h2>${q[0]}</h2><p>Eine richtige Antwort bringt Bonuspunkte.</p>`);
+choose(o.map(x=>[x]),sel=>{const ok=o[sel[0]]===q[1],before={...S};if(ok){S.right++;apply({d:5,z:3})}
+el(`<div class="k">Quiz-Auflösung</div><h2>${ok?'Richtig!':'Leider falsch'}</h2><div class="box"><p>Richtige Antwort: <b>${q[1]}</b></p><div class="gg">${q[4]}</div></div><p>${chips(before)}</p>${stats()}`);btn('Weiter regieren',turn);stamp(ok?'RICHTIG':'FALSCH',!ok)},1,'Antwort bestätigen')}
+/* ---- Abschlusszeugnis ---- */
+function report(won){const note=v=>v>=75?1:v>=60?2:v>=45?3:v>=30?4:v>=15?5:6;const marks=Object.keys(NAMES).map(k=>[NAMES[k],note(S[k])]);
+if(S.asked)marks.push(['Grundgesetz-Wissen',[6,4,2,1][Math.round(S.right/S.asked*3)]]);
+const avg=marks.reduce((a,m)=>a+m[1],0)/marks.length+(won?0:.5);
+const t=[];if(S.d>=75)t.push('Hüterin oder Hüter der Verfassung');if(S.h>=65)t.push('Sparfuchs');if(S.z>=65)t.push('Liebling des Volkes');if(S.k>=70)t.push('Brückenbauer');if(S.asked&&S.right===S.asked)t.push('Grundgesetz-Profi');if(won&&S.lv==='s')t.push('Meister der Krisen');if(!t.length)t.push(won?'Solide im Amt':'Um eine Erfahrung reicher');
+const box=document.createElement('div');box.className='news';box.style.marginTop='14px';
+box.innerHTML=`<b class="m">ABSCHLUSSZEUGNIS</b><p><b>${S.name}</b> · ${LV[S.lv].n} · ${S.i} Halbjahre bearbeitet</p><table style="width:100%;border-collapse:collapse">${marks.map(m=>`<tr style="border-bottom:1px solid #0003"><td style="padding:5px 0">${m[0]}</td><td style="text-align:right"><b>${m[1]}</b></td></tr>`).join('')}</table><h2>Gesamtnote ${Math.min(6,avg).toFixed(1).replace('.',',')}</h2><p>${S.asked?`Quiz: ${S.right} von ${S.asked} richtig`:''}</p><p>${t.map(x=>`<span class="chip">🏅 ${x}</span>`).join('')}</p>${S.log.length?`<p><b>Dein Rückblick</b></p><ol style="padding-left:20px">${S.log.map(l=>`<li>${l}</li>`).join('')}</ol>`:''}`;
+app.insertBefore(box,app.querySelector('.cta'))}
+function turn(){if(S.z<=0||S.h<=0||S.d<=0)return end();if(S.k<30)return crisis();if(!S.log){S.log=[];S.late=[];S.quiz=rnd(QUIZ);S.asked=0;S.right=0}
+if(late())return;if(S.i>=8)return S.duel?election():duel();if([2,4,6].includes(S.i)&&S.quizAt!==S.i)return quiz();
+const e=S.events[S.i];el(`<div class="k">${LV[S.lv].n} · Halbjahr ${S.i+1} von 8</div><div class="track">${Array.from({length:8},(_,i)=>`<i class="${i<=S.i?'on':''}"></i>`).join('')}</div>${stats()}<div class="box">${banner(EV.indexOf(e))}<div class="k">Lagebericht an das Kanzleramt</div><h2>${e[0]}</h2><p>${e[1]}</p><div class="gg">${e[2]}</div></div>`);
+const opts=rnd(e[3]);choose(opts.map(o=>[o[0],o[3]?'Gesetz: Abstimmung im Bundestag':'Regierungsentscheidung']),sel=>decide(e,opts[sel[0]]))}
+function decide(e,o){const before={...S};let text=o[2],head='Entschieden';
+if(o[3]){const yes=Math.min(S.seats,Math.round(S.seats-(100-S.k)*S.seats/100*Math.random()*.55));const no=630-yes;
+if(yes>no){head=`Bundestag: ${yes} Ja, ${no} Nein`;apply(o[1])}else{head=`Abgelehnt: ${yes} Ja, ${no} Nein`;text='Abweichler aus der Koalition lassen das Gesetz scheitern. Pflege den Koalitionsfrieden.';apply({z:-7,k:-5})}}else apply(o[1]);
+const failed=head.startsWith('Abgelehnt');S.log.push(`${e[0]}: ${o[0]}${failed?' (im Bundestag gescheitert)':''}`);S.i++;if(!failed&&LATE[o[0]]){const l=LATE[o[0]];S.late.push({at:Math.min(8,S.i+2),title:l[0],text:l[1],fx:l[2],cause:o[0]})}const diff=Object.keys(NAMES).filter(k=>S[k]!=before[k]).map(k=>`<span class="chip ${S[k]<before[k]?'neg':''}">${NAMES[k]} ${S[k]>before[k]?'+':''}${S[k]-before[k]}</span>`).join('');
+el(`<div class="news"><b class="m">DER HAUPTSTADTBOTE</b><h2>${e[0]}: ${head}</h2><p>${text}</p></div><p>${diff}</p>${stats()}${map()}`);btn('Weiter',news);if(o[3])stamp(head.startsWith('Abgelehnt')?'ABGELEHNT':'BESCHLOSSEN',head.startsWith('Abgelehnt'));else stamp('ENTSCHIEDEN')}
+function news(){if(Math.random()>.35||S.i>=8)return turn();const f=rnd(FLASH)[0];apply(f[1]);const c=Object.keys(f[1]).map(k=>`<span class="chip ${f[1][k]<0?'neg':''}">${NAMES[k]} ${f[1][k]>0?'+':'−'}</span>`).join('');el(`<div class="flash"><b>● EILMELDUNG</b><p>${f[0]}</p></div><p>${c}</p>${stats()}`);btn('Weiter regieren',turn)}
+function crisis(){el(`<div class="k">Regierungskrise</div><h2>Die Koalition wackelt</h2>${stats()}<div class="box gg">Mit der Vertrauensfrage (Art. 68 GG) prüft der Kanzler seine Mehrheit. Stürzen kann ihn der Bundestag nur, indem er zugleich einen Nachfolger wählt (konstruktives Misstrauensvotum, Art. 67).</div>`);
+const opts=[['Neu verhandeln','Zugeständnisse kosten Geld und Zustimmung']];if(!S.trust)opts.push(['Vertrauensfrage stellen','Riskant, nur einmal möglich']);
+choose(opts,sel=>{if(!sel[0]){apply({k:30,z:-8,h:-7});return turn()}S.trust=true;if(Math.random()*70<S.z+S.k/2){apply({k:35,z:5});el('<h2>Vertrauen ausgesprochen</h2><p>Die Reihen schließen sich.</p>');btn('Weiterregieren',turn)}else{el('<h2>Vertrauen verweigert</h2><p>Der Bundespräsident kann auf deinen Vorschlag den Bundestag auflösen, und er tut es. Es gibt Neuwahlen.</p>');btn('Zur Neuwahl',election)}})}
+function election(){S.log=S.log||[];S.asked=S.asked||0;const r=Math.max(5,Math.min(48,Math.round(S.z*.4+S.d*.12+S.h*.05+(Math.random()*6-3))));const win=r>=LV[S.lv].win;
+el(`<div class="icon">${win?'🏆':'📦'}</div><div class="k">Bundestagswahl · ${LV[S.lv].n}</div><h2>${win?'Wiedergewählt als stärkste Kraft':'Abgewählt'}</h2><p style="font-size:2.4rem;margin:.2em 0"><b>${r} %</b></p><p>${win?'Du erhältst den Auftrag, eine neue Regierung zu bilden.':'Du übergibst das Amt friedlich an die Nachfolge. Auch das ist Demokratie.'}</p>${stats()}<div class="box gg">${S.d>=70?'Dein Vermächtnis: Du hast die Demokratie gestärkt.':S.d>=40?'Dein Vermächtnis: Die Institutionen haben gehalten.':'Dein Vermächtnis: Das Vertrauen in die Demokratie hat schwer gelitten.'}</div>`);btn('Noch einmal spielen',start);report(win);if(win){confetti();fireworks();stamp('WIEDERWAHL')}else stamp('ABGEWÄHLT',true)}
+function end(){const why=S.d<=0?'Das Vertrauen in deine Treue zur Verfassung ist zerstört. Der Bundestag wählt eine Nachfolge.':S.h<=0?'Der Haushalt ist am Ende und deine Regierung zerbricht.':'Niemand steht mehr hinter dir. Du trittst zurück.';el(`<div class="icon">💥</div><div class="k">Ende der Amtszeit</div><h2>Du verlierst das Kanzleramt</h2><p>${why}</p>${stats()}`);btn('Noch einmal spielen',start);report(false)}
+start();
+</script>
+
+</body>
+</html>
