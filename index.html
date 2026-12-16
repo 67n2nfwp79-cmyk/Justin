@@ -6,11 +6,7 @@
 <meta name="theme-color" content="#0b111d">
 <meta name="description" content="Weg ins Kanzleramt: ein Politikspiel zum Lernen">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%9B%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<style>body{margin:0}[hidden]{display:none!important}
-/* Level- und Rangsystem */
-.xp-card{border:1px solid var(--gold);background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--gold) 10%,var(--card)));}
-.xp-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}.xp-track{height:11px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}.xp-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b5851b,#f0c64a);transition:width .5s}.xp-card small{display:block;color:var(--mut)}.xp-card .xp-total{margin-top:5px;font-weight:700}
-</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
 <title>Weg ins Kanzleramt</title>
@@ -138,7 +134,7 @@ h2{font-size:1.65rem}
 #app>.news{animation:whirl .8s cubic-bezier(.2,.8,.2,1) backwards}@keyframes whirl{from{opacity:0;transform:rotate(720deg) scale(.05)}}
 .dock{animation:up .4s}@keyframes up{from{transform:translateY(100%)}}
 .dock button:not(:disabled){animation:pulse 1.4s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #f2c14eaa}100%{box-shadow:0 0 0 14px #f2c14e00}}
-.cta{position:relative;overflow:hidden}.cta::after,.top::before{display:none!important}
+.cta{position:relative;overflow:hidden}.cta::after,.top::before{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,#fff7,transparent);animation:shine 3s infinite}@keyframes shine{40%,100%{left:120%}}
 .hemi circle{animation:seat .4s backwards}@keyframes seat{from{opacity:0;r:0}}
 .stamp{position:fixed;left:50%;top:42%;z-index:20;pointer-events:none;font:800 clamp(1.8rem,9vw,3.4rem) Inter,sans-serif;letter-spacing:.08em;padding:8px 20px;border:6px solid;border-radius:12px;white-space:nowrap;background:#070d1ce6;color:#5fe0a0;animation:stamp 1.9s forwards}.stamp.neg{color:#ff6b62}
 @keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) scale(4) rotate(-25deg)}20%,75%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-10deg)}100%{opacity:0;transform:translate(-50%,-80%) rotate(-10deg)}}
@@ -252,6 +248,26 @@ h2{position:relative;padding-bottom:8px}h2::after{content:"";position:absolute;l
 <main id="app"></main>
 <style>
 /* Feinschliff */
+/* Rang */
+.rank{display:flex;gap:14px;align-items:center;margin:14px 0;padding:14px 16px;border-radius:20px;background:linear-gradient(155deg,#1e2c5ce8,#0c1330f0);border:1px solid #ffffff1f;box-shadow:0 16px 38px #000a,inset 0 1px #ffffff2b}
+.rk-i{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;background:radial-gradient(circle at 35% 30%,var(--g1,#fff0b8),var(--g2,#ffce55) 55%,var(--g3,#d99612));box-shadow:0 0 18px color-mix(in srgb,var(--acc,#ffce55) 45%,transparent),inset 0 1px #fff}
+.rk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;color:#f4f6ff}
+.rk-t b{font:700 1.3rem "Source Serif 4",Georgia,serif;color:#fff;line-height:1.15;overflow-wrap:anywhere}
+.rk-t small{opacity:.78;font-size:.78rem;letter-spacing:.02em}
+.rk-b{height:10px;border-radius:99px;background:#ffffff22;overflow:hidden;box-shadow:inset 0 1px 3px #0008}
+.rk-b i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g3,#d99612),var(--g2,#ffce55))}
+.xpl{font-weight:700;color:var(--gold)}
+.promo{display:flex;flex-direction:column;align-items:center;gap:2px;margin:10px 0;padding:12px;border-radius:16px;text-align:center;background:linear-gradient(180deg,var(--g1,#fff0b8),var(--g2,#ffce55) 50%,var(--g3,#d99612));color:#0d0a14;box-shadow:0 5px 0 var(--g3,#8a610a),0 12px 24px #0007,inset 0 1px #fff}
+.promo b{font:700 1.25rem "Source Serif 4",Georgia,serif}
+.score .rank{text-align:left;margin:12px 0 4px;box-shadow:none;background:#0c1330aa}
+/* Kein Blinken */
+.tw{animation:none!important;opacity:.85}
+.blitz{animation:none!important;opacity:0;display:none}
+.bar i.low{animation:grow .7s}
+.flash b{animation:none}
+.track i.on:last-of-type{animation:none}
+.shoot{animation:none!important;opacity:0}
+.burst{animation:none!important;opacity:.8}
 /* Menü-Knopf und Menü */
 button.hb{width:auto!important;height:auto;display:inline-flex!important;align-items:center;gap:9px;margin:0!important;padding:7px 14px!important;border-radius:999px!important;border:1px solid #ffffff33!important;background:linear-gradient(155deg,#243670,#0d1434)!important;color:#fff!important;font:700 .85rem Inter,system-ui,sans-serif!important;letter-spacing:.04em;box-shadow:0 3px 0 #060a1d,0 8px 16px #0006,inset 0 1px #ffffff30!important}
 button.hb:active{transform:translateY(2px);box-shadow:0 1px 0 #060a1d,inset 0 1px #ffffff30!important}
@@ -297,20 +313,6 @@ button:active:not(:disabled){transform:scale(.985);transition-duration:.05s}
 .stats,.rings{-webkit-font-smoothing:antialiased}
 h1,h2{letter-spacing:-.01em}
 @media (prefers-reduced-motion:reduce){#app>*{animation:none!important}}
-
-/* Neues Hauptmenü: nur Anordnung und Navigation, bestehende Spieloptik/Farbwelt bleibt erhalten */
-.mainnav{position:fixed;z-index:30;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));max-width:736px;margin:auto;padding:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px #0005}
-.mainnav button{min-width:0;margin:0;padding:8px 2px 6px;text-align:center;border:0;border-radius:16px;background:transparent;color:var(--mut);font-size:.72rem;line-height:1.2;box-shadow:none;animation:none}
-.mainnav button .ni{display:block;font-size:1.35rem;line-height:1.35;margin-bottom:3px}
-.mainnav button.active{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
-.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.menu-grid button{margin:0;min-height:88px;padding:14px;text-align:left;position:relative}
-.menu-grid button:first-child{grid-column:1/-1;min-height:104px}
-.menu-grid button b{display:block;font-size:1rem}.menu-grid button small{display:block;color:var(--mut);margin-top:4px}
-.welcome-actions{display:grid;gap:10px;margin-top:18px}.welcome-actions button{margin:0;text-align:center;padding:17px}
-.profile-stat{display:flex;justify-content:space-between;align-items:center;gap:12px}
-@media(max-width:390px){.mainnav{left:7px;right:7px}.mainnav button{font-size:.65rem}.menu-grid{gap:7px}}
-
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.19/topojson.min.js"></script>
@@ -362,11 +364,7 @@ const rnd=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const clamp=v=>Math.max(0,Math.min(100,v));
 const apply=e=>{for(const k in e){const v=e[k],p=S.perk||{};S[k]=clamp(S[k]+Math.round(v<0?v*LV[S.lv].m*(1+.12*Math.min(4,Math.max(0,(S.term||1)-1)))*(p['-'+k]||1):v*(p['+'+k]||1)))}};
 const _glHook=0;
-function el(html){
-// Jeden sichtbaren Spielzustand sichern, damit ein geschlossener Tab kein Problem ist.
-try{if(typeof S!=='undefined'&&S&&!S.paid&&!S.demoHold)localStorage.setItem('kanzler-spielstand',JSON.stringify({version:1,state:S,level,quick}));else if(typeof S!=='undefined'&&!S)localStorage.removeItem('kanzler-spielstand')}catch(x){}
-try{if(typeof P!=='undefined')save()}catch(x){}
-document.querySelector('.dock')?.remove();document.querySelector('.mainnav')?.remove();document.getElementById('pm')?.remove();document.documentElement.toggleAttribute('data-play',!!(typeof S!=='undefined'&&S&&!S.paid&&!S.demoHold));app.innerHTML='<header class="top"><i class="de" role="img" aria-label="Deutschlandflagge"></i><div><b>Bundesrepublik Deutschland</b><span>Kanzleramt · Das Demokratiespiel</span></div><i class="de" aria-hidden="true"></i></header>'+gtext(html);drawMap();countUp();glossarize();if(S&&S.log&&!S.paid&&!S.leaving){const d=document.createElement('div');d.style.cssText='text-align:right;margin:-2px 0 6px';d.innerHTML='<button type="button" class="hb leave" aria-label="Menü öffnen" aria-haspopup="dialog"><i class="bars" aria-hidden="true"></i><span>Menü</span></button>';d.firstChild.onclick=pmenu;app.querySelector('header').insertAdjacentElement('afterend',d)}scrollTo(0,0)}
+function el(html){document.querySelector('.dock')?.remove();document.getElementById('pm')?.remove();document.documentElement.toggleAttribute('data-play',!!(typeof S!=='undefined'&&S&&!S.paid&&!S.demoHold));app.innerHTML='<header class="top"><i class="de" role="img" aria-label="Deutschlandflagge"></i><div><b>Bundesrepublik Deutschland</b><span>Kanzleramt · Das Demokratiespiel</span></div><i class="de" aria-hidden="true"></i></header>'+gtext(html);drawMap();countUp();glossarize();if(S&&S.log&&!S.paid&&!S.leaving){const d=document.createElement('div');d.style.cssText='text-align:right;margin:-2px 0 6px';d.innerHTML='<button type="button" class="hb leave" aria-label="Menü öffnen" aria-haspopup="dialog"><i class="bars" aria-hidden="true"></i><span>Menü</span></button>';d.firstChild.onclick=pmenu;app.querySelector('header').insertAdjacentElement('afterend',d)}scrollTo(0,0)}
 function choose(items,done,need=1,label='Entscheidung bestätigen',pre=[]){
 const sel=[...pre],d=document.createElement('div');d.className='dock';const ok=document.createElement('button');d.appendChild(ok);
 const upd=()=>{bs.forEach((b,i)=>b.setAttribute('aria-pressed',sel.includes(i)));ok.disabled=sel.length<need;ok.textContent=ok.disabled?(need>1?`Noch ${need-sel.length} auswählen`:'Bitte eine Option auswählen'):'✓ '+label};
@@ -564,15 +562,9 @@ let end=Date.now()+15000;let max=15000;clearInterval(clock);clock=setInterval(()
 const seats=n=>{const rows=[8,11,14,17],pts=[];rows.forEach((c,i)=>{for(let j=0;j<c;j++){const w=Math.PI*(1-j/(c-1)),R=55+i*22;pts.push([w,150+R*Math.cos(w),150-R*Math.sin(w)])}});pts.sort((a,b)=>b[0]-a[0]);const on=Math.round(n/630*50);
 return `<svg class="hemi" viewBox="20 20 260 140" role="img" aria-label="${n} von 630 Sitzen">`+pts.map((p,i)=>`<circle style="animation-delay:${i*25}ms;fill:var(${i<on?'--acc':'--line'})" cx="${p[1]}" cy="${p[2]}" r="7"/>`).join('')+`<text x="150" y="150" text-anchor="middle" style="fill:var(--fg);font:700 20px Georgia">${n}</text></svg>`};
 /* ---- Punkte und Shop ---- */
-let P={pts:100,inv:{},own:{},skin:'',bg:'',titel:'',ach:{},best:0,runs:0,xp:0};
+let P={pts:100,inv:{},own:{},skin:'',bg:'',titel:'',ach:{},best:0,runs:0};
 try{P={...P,...JSON.parse(localStorage.getItem('kanzler-profil'))}}catch(x){}
-P.xp=Number(P.xp)||0;
 const save=()=>{try{localStorage.setItem('kanzler-profil',JSON.stringify(P))}catch(x){}};
-// Dauerhaftes Fortschrittssystem: 100 Level, ein neuer Rang alle zehn Level.
-const RANKS=[['Bronze','🥉','#b87945'],['Silber','🥈','#aeb8c4'],['Gold','🥇','#e6b93d'],['Platin','💠','#70c9d4'],['Diamant','💎','#55a9ff'],['Experte','🎖️','#9b8bdb'],['Elite','🏅','#d17bd6'],['Meister','🏆','#e18a53'],['Legende','👑','#e6c45b'],['Staatslegende','🏛️','#f0c64a']];
-const xpNeed=level=>100+(level-1)*35;
-function xpInfo(xp=P.xp){let level=1,left=Math.max(0,xp);while(level<100&&left>=xpNeed(level)){left-=xpNeed(level);level++}return{level,left,need:level===100?0:xpNeed(level),rank:RANKS[Math.min(9,Math.floor((level-1)/10))]}}
-const xpBar=()=>{const q=xpInfo(),pct=q.level===100?100:Math.floor(q.left/q.need*100);return `<div class="box xp-card"><div class="xp-head"><span>${q.rank[1]} <b>${q.rank[0]}</b></span><b>Level ${q.level} / 100</b></div><div class="xp-track"><i style="width:${pct}%"></i></div><small>${q.level===100?'Maximallevel erreicht!':`${q.left.toLocaleString('de-DE')} / ${q.need.toLocaleString('de-DE')} XP bis Level ${q.level+1}`}</small><small class="xp-total">⭐ ${P.xp.toLocaleString('de-DE')} Erfahrungspunkte insgesamt</small></div>`};
 if(P.rounds===undefined)P.rounds=P.runs||0;
 const setSkin=()=>{if(P.bg)document.documentElement.dataset.bg=P.bg;else delete document.documentElement.dataset.bg;if(P.skin)document.documentElement.dataset.skin=P.skin;else delete document.documentElement.dataset.skin};setSkin();
 if(P.own.regenbogen){P.pts+=1800;delete P.own.regenbogen;if(P.skin==='regenbogen')P.skin='';save();setSkin()}
@@ -627,18 +619,15 @@ const ACH=[['wahl','Erste Wiederwahl','Gewinne eine Wahl',(w)=>w],
 ['zurueck','Zurückgespult','Nutze die Zweite Chance',()=>S.undo>0],
 ['dauer','Dauerbrenner','Spiele 10 Amtszeiten',()=>P.runs>=10]];
 function unlock(w){const n=ACH.filter(a=>!P.ach[a[0]]&&a[3](w));n.forEach(a=>{P.ach[a[0]]=1;P.pts+=30});if(n.length)setTimeout(()=>snd('ach'),2200);return n}
-function achs(){el(`<div class="k">Erfolge</div><h2>${ACH.filter(a=>P.ach[a[0]]).length} von ${ACH.length} geschafft</h2>${ACH.map(a=>`<div class="box" style="opacity:${P.ach[a[0]]?1:.55}"><b>${P.ach[a[0]]?'🏅':'🔒'} ${a[1]}</b><br><small>${a[2]}</small></div>`).join('')}<p>Jeder neue Erfolg bringt 30 Punkte.</p>`);btn('Zurück',menu);addMainNav('ach')}
+function achs(){el(`<div class="k">Erfolge</div><h2>${ACH.filter(a=>P.ach[a[0]]).length} von ${ACH.length} geschafft</h2>${ACH.map(a=>`<div class="box" style="opacity:${P.ach[a[0]]?1:.55}"><b>${P.ach[a[0]]?'🏅':'🔒'} ${a[1]}</b><br><small>${a[2]}</small></div>`).join('')}<p>Jeder neue Erfolg bringt 30 Punkte.</p>`);btn('Zurück',menu)}
 const titel=()=>{const i=ITEMS.find(x=>x[0]===P.titel);return i?`<span class="chip">${i[1]} ${i[2].replace('Titel: ','')}</span><br>`:''};
+const RANKS=[['Wahlhelfer','🗳️',0],['Gemeinderat','🏘️',150],['Bürgermeister','🏛️',400],['Landtagsabgeordneter','📜',800],['Bundestagsabgeordneter','🏛️',1400],['Staatssekretär','📁',2200],['Minister','💼',3300],['Fraktionschef','🎙️',4700],['Vizekanzler','⭐',6500],['Kanzler','👑',9000],['Altkanzler','🏆',12500]];
+function xp(){if(P.xp==null){P.xp=(P.rounds||0)*70+Object.keys(P.ach||{}).length*30;save()}return P.xp}
+function lvl(){const x=xp();let i=0;RANKS.forEach((r,k)=>{if(x>=r[2])i=k});return i}
+function rankCard(){const i=lvl(),r=RANKS[i],n=RANKS[i+1],pct=n?Math.round((xp()-r[2])/(n[2]-r[2])*100):100;return `<div class="rank"><div class="rk-i" aria-hidden="true">${r[1]}</div><div class="rk-t"><small>Level ${i+1} von ${RANKS.length}</small><b>${r[0]}</b><div class="rk-b" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${n?(n[2]-xp())+' XP bis '+n[0]:'Höchster Rang erreicht!'}</small></div></div>`}
 const wallet=()=>`<div class="wallet">🪙 <b>${P.pts}</b> Punkte</div>`;
-function exportSave(){const data={format:'weg-ins-kanzleramt-save',version:1,profile:P,run:(()=>{try{return JSON.parse(localStorage.getItem('kanzler-spielstand')||'null')}catch(x){return null}})()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='weg-ins-kanzleramt-spielstand.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function importSave(){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=()=>{const f=input.files&&input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(String(r.result));if(d.format!=='weg-ins-kanzleramt-save'||!d.profile)throw Error('Ungültige Datei');P={...P,...d.profile};save();if(d.run&&d.run.state){localStorage.setItem('kanzler-spielstand',JSON.stringify(d.run));if(confirm('Spielstand importiert. Möchtest du die gespeicherte Amtszeit direkt fortsetzen?')){S=d.run.state;level=d.run.level||'n';quick=!!d.run.quick;turn();return}}alert('Spielstand und Punkte wurden importiert.');menu()}catch(x){alert('Diese Datei ist kein gültiger Spielstand.')}};r.readAsText(f)};input.click()}
-function addMainNav(active='start'){const nav=document.createElement('nav');nav.className='mainnav';nav.setAttribute('aria-label','Hauptnavigation');const items=[['start','🏛️','Start',menu],['stats','📊','Statistik',statsPage],['ach','🏅','Erfolge',achs],['shop','🛒','Shop',()=>shop()],['settings','⚙️','Einstellungen',settingsPage]];items.forEach(([id,ico,label,fn])=>{const b=document.createElement('button');b.type='button';b.className=active===id?'active':'';b.innerHTML=`<span class="ni">${ico}</span>${label}`;b.onclick=fn;nav.appendChild(b)});document.body.appendChild(nav)}
-function statsPage(){S=null;el(`<div class="k">Dein Profil</div><h1>Statistik</h1>${xpBar()}<div class="box"><div class="profile-stat"><span>🪙 Punkte</span><b>${P.pts.toLocaleString('de-DE')}</b></div><div class="gg profile-stat"><span>🏆 Bestleistung</span><b>${P.best||0}</b></div><div class="gg profile-stat"><span>🎮 Gespielte Runden</span><b>${P.rounds||0}</b></div><div class="gg profile-stat"><span>⭐ Erfahrungspunkte</span><b>${(P.xp||0).toLocaleString('de-DE')}</b></div><div class="gg profile-stat"><span>🏅 Erfolge</span><b>${Object.values(P.ach||{}).filter(Boolean).length} / ${ACH.length}</b></div></div><div class="box"><div class="k">Dein Fortschritt</div><h2>${xpInfo().rank[1]} ${xpInfo().rank[0]}</h2><p>Du bist auf Level <b>${xpInfo().level}</b> von 100. Spiele weitere Amtszeiten, sammle Erfahrung und schalte neue Ränge frei.</p></div>`);addMainNav('stats')}
-function settingsPage(){S=null;el(`<div class="k">Spieloptionen</div><h1>Einstellungen</h1><div class="box"><h2>Spielstand</h2><p>Dein Gast-Spielstand wird automatisch in diesem Browser gespeichert.</p></div>`);btn('📤 Spielstand exportieren',exportSave,'Sicherheitskopie auf deinem Gerät speichern');btn('📥 Spielstand importieren',importSave,'Vorhandene Sicherungsdatei laden');btn('▶ Gespeicherte Amtszeit fortsetzen',()=>resumeRun(),'Letzten Spielstand laden');btn('🎯 Spielziel',goal);btn('❓ So bekommst du Punkte',help);addMainNav('settings')}
-function resumeRun(){let raw;try{raw=localStorage.getItem('kanzler-spielstand')}catch(x){}if(!raw){alert('Kein gespeicherter laufender Spielstand gefunden.');return}try{const d=JSON.parse(raw);S=d.state;level=d.level||'n';quick=!!d.quick;turn()}catch(x){alert('Der gespeicherte Spielstand ist beschädigt.')}}
-function menu(){S=null;el(`<div class="k">Hauptmenü</div><h1>Weg ins Kanzleramt</h1>${wallet()}${xpBar()}<div class="box"><div class="profile-stat"><span>🏆 Bestleistung</span><b>${P.best||0} Punkte</b></div><div class="gg profile-stat"><span>🎮 Gespielte Runden</span><b>${P.rounds||0}</b></div></div><div class="menu-grid"></div>`);const grid=app.querySelector('.menu-grid');const add=(label,sub,fn,primary=false)=>{const b=document.createElement('button');b.innerHTML=`<b>${label}</b><small>${sub}</small>`;if(primary)b.style.background='var(--acc)',b.style.color='var(--on)';b.onclick=fn;grid.appendChild(b)};add('▶ Spiel starten','Eine neue Amtszeit beginnen',()=>{if(!P.tut){P.tut=1;save();tutorial(0,true)}else start()},true);add('↩ Weiterspielen','Gespeicherte Amtszeit fortsetzen',resumeRun);add('🎯 Spielziel','So funktioniert das Kanzleramt',goal);add('❓ Punkte verdienen','Tipps für deinen Fortschritt',help);add('💾 Spielstand sichern','Export und Import findest du unter Einstellungen',settingsPage);addMainNav('start')}
-function welcome(){el(`<div class="k">Willkommen</div><h1>Weg ins Kanzleramt</h1><div class="box"><h2>Wie möchtest du spielen?</h2><p>Du kannst direkt als Gast starten. Dein Fortschritt wird auf diesem Gerät im Browser gespeichert.</p><div class="welcome-actions" id="welcomeActions"></div></div>`);const a=app.querySelector('#welcomeActions');const guest=document.createElement('button');guest.textContent='👤 Als Gast spielen';guest.onclick=()=>{try{localStorage.setItem('kanzler-startmodus','gast')}catch(x){}menu()};a.appendChild(guest);const login=document.createElement('button');login.textContent='🔐 Anmelden';login.onclick=()=>accountInfo();a.appendChild(login)}
-function accountInfo(){el(`<div class="k">Spielkonto</div><h1>Anmelden</h1><div class="box"><h2>Online-Konten sind noch nicht eingerichtet</h2><p>Damit Anmeldung und Passwort sicher funktionieren, braucht das Spiel einen kostenlosen Online-Dienst und eine einmalige Einrichtung. Bis dahin kannst du kostenlos als Gast spielen. Dein lokaler Spielstand bleibt unabhängig davon erhalten.</p></div>`);btn('👤 Als Gast weiterspielen',menu);btn('Zurück',welcome)}
+function menu(){S=null;el(hero()+rankCard()+wallet()+`<p style="text-align:center">Bestleistung: <b>${P.best}</b> Punkte · Gespielte Runden: <b>${P.rounds}</b></p>`);
+btn('▶ Spiel starten',()=>{if(!P.tut){P.tut=1;save();tutorial(0,true)}else start()},'Werde Chefin oder Chef im Kanzleramt').classList.add('tile','big');btn('🏅 Erfolge',achs,'Sammle alle Abzeichen').classList.add('tile');btn('🛒 Shop',()=>shop(),'Joker, Vorteile und Farben').classList.add('tile');btn('🎯 Das Ziel des Spiels',goal,'Kurz erklärt').classList.add('tile');btn('❓ So bekommst du Punkte',help,'Kurz erklärt').classList.add('tile')}
 function tutorial(n,first){const P_=[['🎯','Das Ziel','<p>Du bist Kanzlerin oder Kanzler und regierst <b>8 Halbjahre</b> (in der Schnellen Runde 4).</p><p>Am Ende kommt die <b>Bundestagswahl</b>. Gewinne sie, dann wirst du wiedergewählt!</p>'],
 ['⚖️','Entscheiden','<p>In jeder Runde passiert etwas im Land. Du wählst <b>eine von drei Antworten</b> und bestätigst sie.</p><p>Jede Antwort verändert vier Werte:<br>👍 Zustimmung · 🤝 Koalitionsfrieden<br>💰 Haushalt · 🏛️ Demokratie</p>'],
 ['⚠️','Pass gut auf','<p>Fällt <b>Zustimmung, Haushalt oder Demokratie auf 0</b>, hast du verloren.</p><p>Ein Wert allein reicht nicht. Halte alle vier möglichst im grünen Bereich.</p><p>Manche Entscheidungen haben <b>Spätfolgen</b>. Das merkst du erst später.</p>'],
@@ -669,7 +658,7 @@ const b=btn(`<span class="ic">${ic}</span><span><b>${name}</b><small>${text}</sm
 if(slot&&owned){P[slot]=active?'':id}else{if(P.pts<price)return;P.pts-=price;if(type==='j')P.inv[id]=(P.inv[id]||0)+1;else{P.own[id]=1;if(slot)P[slot]=id}}
 save();setSkin();shop(at);stamp(slot&&owned?'GEÄNDERT':'GEKAUFT')});
 b.className='item';b.disabled=!slot&&owned?true:!owned&&P.pts<price})});
-btn('Zurück zum Hauptmenü',menu);addMainNav('shop');if(y)scrollTo(0,y)}
+btn('Zurück zum Hauptmenü',menu);if(y)scrollTo(0,y)}
 function jokers(list){const have=list.filter(j=>P.inv[j[0]]>0);if(!have.length)return;const box=document.createElement('div');box.className='jokers';box.innerHTML='<small>Deine Joker</small>';
 have.forEach(([id,use])=>{const it=ITEMS.find(i=>i[0]===id),b=document.createElement('button');b.className='joker';b.innerHTML=`${it[1]} ${it[2]} <i>${P.inv[id]}</i>`;b.onclick=()=>{if(use(b)===false)return;snd(id==='zweite'?'rewind':'joker');P.inv[id]--;if(S)S.jk=(S.jk||0)+1;save()};box.appendChild(b)});app.appendChild(box)}
 function turnJokers(e){const plus=(fx)=>()=>{apply(fx);setTimeout(turn,0)};
@@ -678,12 +667,11 @@ if(S.hint!==S.i)list.unshift(['berater',()=>{S.hint=S.i;setTimeout(turn,0)}]);
 const other=EV.filter(x=>!S.events.includes(x)&&!S.events.some((y,i)=>i!==S.i&&clash(x,y)));if(other.length)list.unshift(['tausch',()=>{S.events[S.i]=rnd(other)[0];S.hint=-1;setTimeout(turn,0)}]);jokers(list)}
 const effects=fx=>Object.keys(fx).map(k=>`${NAMES[k]} ${fx[k]>0?'+':''}${Math.round(fx[k]<0?fx[k]*LV[S.lv].m:fx[k])}`).join(' · ');
 function award(won){if(S.paid)return;S.paid=true;setTimeout(()=>snd(won?'win':'lose'),400);const rows=[['Halbjahre im Amt',S.i*4],['Zustand des Landes',Math.max(0,Math.round(((S.z+S.k+S.h+S.d)/4-40)))],['Wiederwahl',won?60:0],['Quizwissen',(S.right||0)*10]];
-const f={l:.5,n:.8,s:1.5}[S.lv]*(P.own.boost?1.25:1)*(1+.5*Math.max(0,(S.term||1)-1))*(S.N<8?.6:1),total=Math.round(rows.reduce((a,x)=>a+x[1],0)*f*1.25),record=total>P.best;
-const before=xpInfo();const xpGain=Math.max(25,total*2+(S.right||0)*20);P.xp+=xpGain;const after=xpInfo();
-P.pts+=total;P.runs++;if(!((S.term||1)>1))P.rounds=(P.rounds||0)+1;P.qr=(P.qr||0)+(S.right||0);const neu=unlock(won);if(record)P.best=total;save();
+const f={l:.5,n:.8,s:1.5}[S.lv]*(P.own.boost?1.25:1)*(1+.5*Math.max(0,(S.term||1)-1))*(S.N<8?.6:1),total=Math.round(rows.reduce((a,x)=>a+x[1],0)*f),record=total>P.best;
+const rk0=lvl();P.pts+=total;P.xp=xp()+total;const rk1=lvl();P.runs++;if(!((S.term||1)>1))P.rounds=(P.rounds||0)+1;P.qr=(P.qr||0)+(S.right||0);const neu=unlock(won);if(record)P.best=total;save();
 const base=rows.reduce((a,x)=>a+x[1],0),stars=base>=145?3:base>=90?2:1;
-const box=document.createElement('div');box.className='box score';box.innerHTML=`<div class="stars">${'★'.repeat(stars)}<s>${'★'.repeat(3-stars)}</s></div><h2>+${total} Punkte</h2><p>${['','Da geht noch mehr.','Starke Runde!','Überragende Regierungszeit!'][stars]}${record?' <b>Neuer Rekord!</b>':''}</p>${rows.map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}${S.N<8?'<p>⚡ Schnelle Runde: weniger Punkte.</p>':''}<div class="row"><span>Faktor</span><b>× ${String(Math.round(f*100)/100).replace('.',',')}</b></div>${S.term>1?`<p>🔥 Bonus für die ${S.term}. Amtszeit ist enthalten.</p>`:''}${neu.map(a=>`<p>🏅 <b>Neuer Erfolg: ${a[1]}</b> (+30 Punkte)</p>`).join('')}<div class="row"><span>⭐ Erfahrung gesammelt</span><b>+${xpGain.toLocaleString('de-DE')} XP</b></div>${before.rank[0]!==after.rank[0]?`<div class="box" style="border:2px solid ${after.rank[2]}"><div class="icon">${after.rank[1]}</div><h2>Neuer Rang: ${after.rank[0]}!</h2><p>Du hast Level ${after.level} erreicht.</p></div>`:after.level>before.level?`<p>🎉 <b>Levelaufstieg! Du bist jetzt Level ${after.level}.</b></p>`:''}${xpBar()}${wallet()}`;
-app.insertBefore(box,app.querySelector('.news'))}
+const box=document.createElement('div');box.className='box score';box.innerHTML=`<div class="stars">${'★'.repeat(stars)}<s>${'★'.repeat(3-stars)}</s></div><h2>+${total} Punkte</h2><p class="xpl">⭐ +${total} XP</p>${rk1>rk0?`<div class="promo">🎉 <b>Befördert!</b><span>Neuer Rang: ${RANKS[rk1][1]} ${RANKS[rk1][0]}</span></div>`:''}<p>${['','Da geht noch mehr.','Starke Runde!','Überragende Regierungszeit!'][stars]}${record?' <b>Neuer Rekord!</b>':''}</p>${rows.map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}${S.N<8?'<p>⚡ Schnelle Runde: weniger Punkte.</p>':''}<div class="row"><span>Faktor</span><b>× ${String(Math.round(f*100)/100).replace('.',',')}</b></div>${S.term>1?`<p>🔥 Bonus für die ${S.term}. Amtszeit ist enthalten.</p>`:''}${neu.map(a=>`<p>🏅 <b>Neuer Erfolg: ${a[1]}</b> (+30 Punkte)</p>`).join('')}${rankCard()}${wallet()}`;
+if(rk1>rk0)setTimeout(()=>snd('term'),2600);app.insertBefore(box,app.querySelector('.news'))}
 let gender='';
 const g=(m,w)=>S&&S.g==='w'?w:m;
 // Sätze über die eigene Person an das gewählte Geschlecht anpassen
@@ -861,11 +849,7 @@ el(`<div class="icon">${win?'🏆':'📦'}</div><div class="k">Bundestagswahl ·
 function end(){S.res={win:false,r:null};const why=S.d<=0?'Das Vertrauen in deine Treue zur Verfassung ist zerstört. Der Bundestag wählt eine Nachfolge.':S.h<=0?'Der Haushalt ist am Ende und deine Regierung zerbricht.':'Niemand steht mehr hinter dir. Du trittst zurück.';el(`<div class="icon">💥</div><div class="k">Ende der Amtszeit</div><h2>Du verlierst das Kanzleramt</h2><p>${why}</p>${stats()}`);btn('🏠 Zum Hauptmenü',menu);report(false);award(false)}
 // Auf Touch-Geräten bleibt :hover nach dem Wischen hängen, deshalb dort abschalten
 if(matchMedia('(hover: none)').matches||navigator.maxTouchPoints>0){const fix=list=>[...list].forEach(rule=>{if(rule.selectorText&&rule.selectorText.includes(':hover'))rule.selectorText=rule.selectorText.replace(/:hover/g,':not(*)');else if(rule.cssRules)fix(rule.cssRules)});[...document.styleSheets].forEach(sh=>{try{fix(sh.cssRules)}catch(x){}})}
-// Spielstand vor dem Menü-Rendern merken; menu() räumt aktive Sitzungen regulär auf.
-let bootRun=null;try{bootRun=localStorage.getItem('kanzler-spielstand')}catch(x){}
-let chosen='';try{chosen=localStorage.getItem('kanzler-startmodus')||''}catch(x){}if(chosen==='gast')menu();else welcome();
-// Nach erneutem Öffnen des Spiels eine gespeicherte laufende Amtszeit anbieten.
-try{if(chosen==='gast'&&bootRun){const d=JSON.parse(bootRun);if(d&&d.state&&confirm('Ein gespeicherter Spielstand wurde gefunden. Möchtest du dort weiterspielen?')){S=d.state;level=d.level||'n';quick=!!d.quick;turn()}}}catch(x){}
+menu();
 </script>
 
 </body>
