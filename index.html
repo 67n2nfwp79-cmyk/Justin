@@ -258,6 +258,22 @@ h2{position:relative;padding-bottom:8px}h2::after{content:"";position:absolute;l
 :root[data-tabs] body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .sv{margin:6px 0 0}
 </style>
+<style>
+.me{display:flex;align-items:center;gap:16px;width:100%;margin:16px 0 0;padding:14px 18px;border-radius:22px;background:linear-gradient(155deg,#243670,#0d1434);color:var(--fg);border:1px solid #ffffff26;text-align:left;animation:none;box-shadow:0 6px 18px #0006,inset 0 1px #ffffff26}
+.me:hover:not(:disabled){background:linear-gradient(155deg,#2f458c,#121b45);color:var(--fg)}
+.met{display:flex;flex-direction:column;gap:2px;min-width:0}.met small{font:600 .75rem Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--g2,#ffce55)}.met b{font:700 1.2rem "Source Serif 4",Georgia,serif}.met em{font:600 .85rem Inter,system-ui,sans-serif;font-style:normal;opacity:.8}
+.avf{flex:none;display:block;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 30%,#3b4d94,#10183c);border:2px solid #ffce5588;box-shadow:inset 0 -10px 20px #0006,0 4px 12px #0006;line-height:0}.av{display:block}
+.pre{position:sticky;top:max(6px,env(safe-area-inset-top,0px));z-index:30;display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 6px;padding:8px 14px;border-radius:26px;background:#0b1230ee;border:1px solid #ffffff22;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 22px #0008}.pre .wallet{margin:0}
+</style>
+<style>
+.chipav{display:inline-flex;align-items:center;gap:9px;min-width:0;padding:4px 14px 4px 5px;border-radius:999px;background:linear-gradient(#18224a,#0a1030);border:1px solid #ffffff2b;box-shadow:0 4px 0 #060a1d,inset 0 1px #ffffff26}
+.chipav .avf{border-radius:50%;border-width:1px;box-shadow:none;overflow:hidden}.chipav .avf svg{margin-top:2px}
+.chipav b{font:700 .85rem Inter,system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.avf.zp{width:max-content;margin:0 auto 12px}
+.icon.pt{position:relative;width:max-content;margin:4px auto 20px}.icon.pt .avf{display:block;border-radius:26px}.icon.pt i{font-style:normal;position:absolute;right:-34px;bottom:-10px;font-size:3rem;filter:drop-shadow(0 4px 8px #000a)}
+.opt:active:not(:disabled),.tile:active:not(:disabled),.me:active{transform:translateY(2px) scale(.99)}
+.tabs .tab.on::after{content:"";width:18px;height:3px;border-radius:3px;background:var(--g2,#ffce55);margin-top:1px}
+</style>
 <main id="app"></main>
 <style>
 /* Feinschliff */
@@ -378,7 +394,7 @@ function confetti(){for(let i=0;i<70;i++){const c=document.createElement('div');
 const rnd=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const clamp=v=>Math.max(0,Math.min(100,v));
 const apply=e=>{for(const k in e){const v=e[k],p=S.perk||{};S[k]=clamp(S[k]+Math.round(v<0?v*LV[S.lv].m*(1+.12*Math.min(4,Math.max(0,(S.term||1)-1)))*(p['-'+k]||1):v*(p['+'+k]||1)))}};
-function el(html){document.querySelector('.dock')?.remove();document.querySelector('.tabs')?.remove();document.documentElement.removeAttribute('data-tabs');document.getElementById('pm')?.remove();document.documentElement.toggleAttribute('data-play',!!(typeof S!=='undefined'&&S&&!S.paid&&!S.demoHold));app.innerHTML='<header class="top"><i class="de" role="img" aria-label="Deutschlandflagge"></i><div><b>Bundesrepublik Deutschland</b><span>Kanzleramt · Das Demokratiespiel</span></div><i class="de" aria-hidden="true"></i></header>'+gtext(html);drawMap();countUp();glossarize();if(S&&S.log&&!S.paid&&!S.leaving){const d=document.createElement('div');d.style.cssText='text-align:right;margin:-2px 0 6px';d.innerHTML='<button type="button" class="hb leave" aria-label="Menü öffnen" aria-haspopup="dialog"><i class="bars" aria-hidden="true"></i><span>Menü</span></button>';d.firstChild.onclick=pmenu;app.querySelector('header').insertAdjacentElement('afterend',d)}scrollTo(0,0)}
+function el(html){document.querySelector('.dock')?.remove();document.querySelector('.tabs')?.remove();document.documentElement.removeAttribute('data-tabs');document.getElementById('pm')?.remove();document.documentElement.toggleAttribute('data-play',!!(typeof S!=='undefined'&&S&&!S.paid&&!S.demoHold));app.innerHTML='<header class="top"><i class="de" role="img" aria-label="Deutschlandflagge"></i><div><b>Bundesrepublik Deutschland</b><span>Kanzleramt · Das Demokratiespiel</span></div><i class="de" aria-hidden="true"></i></header>'+gtext(html);drawMap();countUp();glossarize();if(S&&S.log&&!S.paid&&!S.leaving){const d=document.createElement('div');d.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 6px';d.innerHTML='<span class="chipav"><span class="avf">'+avatar(30)+'</span><b></b></span><button type="button" class="hb leave" aria-label="Menü öffnen" aria-haspopup="dialog"><i class="bars" aria-hidden="true"></i><span>Menü</span></button>';d.querySelector('b').textContent=(S.g==='w'?'Kanzlerin ':'Kanzler ')+(S.name||'');d.querySelector('button').onclick=pmenu;app.querySelector('header').insertAdjacentElement('afterend',d)}scrollTo(0,0)}
 function choose(items,done,need=1,label='Entscheidung bestätigen',pre=[]){
 const sel=[...pre],d=document.createElement('div');d.className='dock';const ok=document.createElement('button');d.appendChild(ok);
 const upd=()=>{bs.forEach((b,i)=>b.setAttribute('aria-pressed',sel.includes(i)));ok.disabled=sel.length<need;ok.textContent=ok.disabled?(need>1?`Noch ${need-sel.length} auswählen`:'Bitte eine Option auswählen'):'✓ '+label};
@@ -575,7 +591,7 @@ let end=Date.now()+15000;let max=15000;clearInterval(clock);clock=setInterval(()
 const seats=n=>{const rows=[8,11,14,17],pts=[];rows.forEach((c,i)=>{for(let j=0;j<c;j++){const w=Math.PI*(1-j/(c-1)),R=55+i*22;pts.push([w,150+R*Math.cos(w),150-R*Math.sin(w)])}});pts.sort((a,b)=>b[0]-a[0]);const on=Math.round(n/630*50);
 return `<svg class="hemi" viewBox="20 20 260 140" role="img" aria-label="${n} von 630 Sitzen">`+pts.map((p,i)=>`<circle style="animation-delay:${i*25}ms;fill:var(${i<on?'--acc':'--line'})" cx="${p[1]}" cy="${p[2]}" r="7"/>`).join('')+`<text x="150" y="150" text-anchor="middle" style="fill:var(--fg);font:700 20px Georgia">${n}</text></svg>`};
 /* ---- Punkte und Shop ---- */
-let P={pts:100,inv:{},own:{},skin:'',bg:'',titel:'',ach:{},best:0,runs:0};
+let P={pts:100,inv:{},own:{},skin:'',bg:'',titel:'',hair:'',hcol:'',cloth:'',acc:'',tone:'',ach:{},best:0,runs:0};
 let saveOK=true;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(x){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(x){return false}},lsDel=k=>{try{localStorage.removeItem(k)}catch(x){}};
 (()=>{for(const k of ['kanzler-profil','kanzler-profil-kopie']){try{const d=JSON.parse(lsGet(k));if(d&&typeof d==='object'&&typeof d.pts==='number'){P={...P,...d};break}}catch(x){}}
@@ -611,7 +627,34 @@ const ITEMS=[
 ['t_hoffnung','🌱','Titel: Hoffnungsträger','Steht auf deinem Zeugnis',300,'t'],
 ['t_fuchs','🦊','Titel: Politfuchs','Steht auf deinem Zeugnis',500,'t'],
 ['t_adler','🦅','Titel: Bundesadler','Steht auf deinem Zeugnis',800,'t'],
-['t_legende','👑','Titel: Legende','Der teuerste Titel',1500,'t']];
+['t_legende','👑','Titel: Legende','Der teuerste Titel',1500,'t'],
+['h_lock','💇','Frisur: Locken','Lockige Haare',80,'h'],
+['h_lang','💇‍♀️','Frisur: Lange Haare','Fallen über die Schultern',90,'h'],
+['h_zopf','🎀','Frisur: Zopf','Seitlicher Zopf',100,'h'],
+['h_dutt','🍥','Frisur: Dutt','Hoch gebunden',100,'h'],
+['h_iro','⚡','Frisur: Irokese','Mutig und laut',150,'h'],
+['h_glatze','🥚','Frisur: Glatze','Glatt und glänzend',60,'h'],
+['c_blond','🟡','Haarfarbe: Blond','Hell wie Weizen',40,'c'],
+['c_rot','🟠','Haarfarbe: Rot','Kupferrot',40,'c'],
+['c_schwarz','⚫','Haarfarbe: Schwarz','Tiefschwarz',40,'c'],
+['c_grau','⚪','Haarfarbe: Grau','Silbergrau',40,'c'],
+['c_blau','🔵','Haarfarbe: Blau','Mutig und bunt',60,'c'],
+['k_pulli','🧶','Kleidung: Pullover','Warm und gemütlich',80,'k'],
+['k_hoodie','🧥','Kleidung: Hoodie','Locker und modern',90,'k'],
+['k_blazer','👚','Kleidung: Roter Blazer','Starker Auftritt',120,'k'],
+['k_anzug','🤵','Kleidung: Anzug','Dunkelblau mit Krawatte',150,'k'],
+['k_leder','🏍️','Kleidung: Lederjacke','Cool und lässig',130,'k'],
+['k_kanzler','🎖️','Kleidung: Kanzler-Outfit','Schwarzer Anzug mit Deutschland-Krawatte',300,'k'],
+['a_brille','👓','Zubehör: Brille','Klug und seriös',60,'a'],
+['a_sonne','🕶️','Zubehör: Sonnenbrille','Immer cool',80,'a'],
+['a_schal','🧣','Zubehör: Schal','In Schwarz-Rot-Gold',100,'a'],
+['a_fliege','🎀','Zubehör: Fliege','Festlich',70,'a'],
+['a_kette','📿','Zubehör: Perlenkette','Elegant',90,'a'],
+['a_pin','📌','Zubehör: Deutschland-Anstecker','Am Revers',50,'a'],
+['f_1','✋🏻','Hautton: Hell','Gratis',0,'f'],
+['f_2','✋🏼','Hautton: Mittel','Gratis',0,'f'],
+['f_3','✋🏽','Hautton: Braun','Gratis',0,'f'],
+['f_4','✋🏿','Hautton: Dunkel','Gratis',0,'f']];
 const ACH=[['wahl','Erste Wiederwahl','Gewinne eine Wahl',(w)=>w],
 ['demo','Demokratie-Retter','Volle Amtszeit mit Demokratie ab 75',()=>S.i>=8&&S.d>=75],
 ['spar','Sparfuchs','Volle Amtszeit mit Haushalt ab 65',()=>S.i>=8&&S.h>=65],
@@ -664,6 +707,38 @@ const ACH=[['wahl','Erste Wiederwahl','Gewinne eine Wahl',(w)=>w],
 ['pkt5k','Großes Vermögen','Besitze 5000 Punkte',()=>P.pts>=5000]];
 function unlock(w){const n=ACH.filter(a=>!P.ach[a[0]]&&a[3](w));n.forEach(a=>{P.ach[a[0]]=1;P.pts+=30});if(n.length)setTimeout(()=>snd('ach'),2200);return n}
 function achs(){el(`<div class="k">Erfolge</div><h2>${ACH.filter(a=>P.ach[a[0]]).length} von ${ACH.length} geschafft</h2><div class="rk-b" style="margin:0 0 14px"><i style="width:${Math.round(100*ACH.filter(a=>P.ach[a[0]]).length/ACH.length)}%"></i></div>${ACH.map(a=>`<div class="box" style="opacity:${P.ach[a[0]]?1:.55}"><b>${P.ach[a[0]]?'🏅':'🔒'} ${a[1]}</b><br><small>${a[2]}</small></div>`).join('')}<p>Jeder neue Erfolg bringt 30 Punkte.</p>`);btn('Zurück',menu)}
+const TONES={f_1:'#f6d5b8',f_2:'#e6b48a',f_3:'#bf8558',f_4:'#8a5836'},HCOL={c_blond:'#e3b857',c_rot:'#b5431f',c_schwarz:'#1c1a1f',c_grau:'#b9bcc4',c_blau:'#3a6fe0'};
+function avatar(sz){const sk=TONES[P.tone]||TONES.f_1,hc=HCOL[P.hcol]||'#5a3d26',hs=P.hair||'',cl=P.cloth||'',ac=P.acc||'',dk='#2a2230';
+const cap=`<path d="M33 60C30 34 48 26 60 26C74 26 90 34 87 60C84 48 76 42 60 42C46 42 36 48 33 60Z" fill="${hc}"/>`;
+let back='',front='';
+if(hs==='h_lock')front=cap+[[36,44],[46,32],[60,28],[74,32],[84,44],[32,58],[88,58],[42,40],[78,40]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${hc}"/>`).join('');
+else if(hs==='h_lang'){back=`<path d="M31 56C24 92 26 122 36 132L50 120L70 120L84 132C94 122 96 92 89 56Z" fill="${hc}"/>`;front=cap}
+else if(hs==='h_zopf'){back=[[88,84],[90,96],[89,108],[88,119]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="7" ry="7" fill="${hc}" stroke="#0003" stroke-width="1"/>`).join('')+`<rect x="84" y="118" width="10" height="5" rx="2" fill="#d33"/>`;front=cap}
+else if(hs==='h_dutt')front=cap+`<circle cx="60" cy="20" r="12" fill="${hc}"/>`;
+else if(hs==='h_iro')front=`<path d="M50 38L54 8L58 26L62 4L66 26L71 8L70 38Z" fill="${hc}"/>`;
+else if(hs==='h_glatze')front=`<ellipse cx="52" cy="40" rx="8" ry="4" fill="#fff" opacity=".28" transform="rotate(-25 52 40)"/>`;
+else front=cap;
+const tie=`<path d="M57 104h6l3 26-6 6-6-6z" fill="#c9202a"/>`;
+let body=`<path d="M14 150Q16 108 50 100L70 100Q104 108 106 150Z" fill="#e9edf5"/><path d="M50 100Q60 112 70 100" fill="none" stroke="#0002" stroke-width="2"/>`,over='';
+if(cl==='k_pulli')body=`<path d="M14 150Q16 108 50 100L70 100Q104 108 106 150Z" fill="#d9782b"/><path d="M48 101Q60 114 72 101" fill="none" stroke="#a85a17" stroke-width="6" stroke-linecap="round"/>`;
+else if(cl==='k_hoodie')body=`<path d="M14 150Q16 108 50 100L70 100Q104 108 106 150Z" fill="#4c6a5a"/><path d="M42 102Q60 122 78 102Q70 96 60 96Q50 96 42 102Z" fill="#3a5446"/><path d="M54 112v14M66 112v14" stroke="#dfe8e2" stroke-width="2" stroke-linecap="round"/><path d="M40 138h40v12H40z" fill="#3a5446" opacity=".55"/>`;
+else if(cl==='k_blazer')body=`<path d="M14 150Q16 108 50 100L70 100Q104 108 106 150Z" fill="#b3262f"/><path d="M50 100L60 128L70 100Z" fill="#fff"/><path d="M50 100L60 150M70 100L60 150" stroke="#7d151d" stroke-width="2.5"/><circle cx="60" cy="136" r="2.6" fill="#ffce55"/>`;
+else if(cl==='k_anzug')body=`<path d="M14 150Q16 108 50 100L70 100Q104 108 106 150Z" fill="#1f2d52"/><path d="M50 100L60 126L70 100Z" fill="#fff"/><path d="M50 100L58 150M70 100L62 150" stroke="#0e1735" stroke-width="2.5"/>`+tie;
+else if(cl==='k_leder')body=`<path d="M14 150Q16 108 50 100L70 100Q104 108 106 150Z" fill="#26262c"/><path d="M50 100L58 118L44 128ZM70 100L62 118L76 128Z" fill="#3a3a44"/><path d="M60 112V150" stroke="#8d8d99" stroke-width="2" stroke-dasharray="3 2"/><path d="M50 100Q60 110 70 100" fill="#e9edf5"/>`;
+else if(cl==='k_kanzler')body=`<path d="M14 150Q16 108 50 100L70 100Q104 108 106 150Z" fill="#15151b"/><path d="M50 100L60 126L70 100Z" fill="#fff"/><path d="M50 100L58 150M70 100L62 150" stroke="#000" stroke-width="2.5"/><path d="M57 104h6l3 26-6 6-6-6z" fill="#d00000"/><path d="M57 104h6l.8 6h-7.6z" fill="#111"/><path d="M55.4 121.4l9.2 0 .6 6.3-6.2 6.2-.4 0-6-6.2z" fill="#ffce00"/><path d="M57.2 104h5.6l.9 5.6h-7.4z" fill="#111"/><path d="M57 110h6l.9 6h-7.8z" fill="#d00000"/><path d="M56.2 116h7.6l1.2 6h-9.4z" fill="#ffce00"/>`;
+const neck=`<rect x="52" y="86" width="16" height="18" fill="${sk}"/><path d="M52 96Q60 104 68 96V104H52Z" fill="#0002"/>`;
+let acc='';
+if(ac==='a_schal')acc=`<path d="M40 94Q60 108 80 94L84 106Q60 122 36 106Z" fill="#d00000"/><path d="M40 94Q48 100 54 102L50 114Q42 110 36 106Z" fill="#111"/><path d="M80 94Q72 100 66 102L70 114Q78 110 84 106Z" fill="#ffce00"/><path d="M42 108L36 134L50 132L52 112Z" fill="#d00000"/><path d="M42 108L36 134L43 133L47 110Z" fill="#111"/>`;
+else if(ac==='a_fliege')acc=`<path d="M60 104L46 96V112ZM60 104L74 96V112Z" fill="#b3262f"/><circle cx="60" cy="104" r="4" fill="#7d151d"/>`;
+else if(ac==='a_kette')acc=`<path d="M44 100Q60 122 76 100" fill="none" stroke="#f7f2e8" stroke-width="4" stroke-dasharray="1 4.5" stroke-linecap="round"/>`;
+else if(ac==='a_pin')acc=`<g transform="translate(78 120)"><rect width="14" height="10" rx="1.5" fill="#111"/><rect y="3.3" width="14" height="3.4" fill="#d00000"/><rect y="6.7" width="14" height="3.3" fill="#ffce00"/></g>`;
+let gl='';
+if(ac==='a_brille')gl=`<circle cx="50" cy="62" r="9" fill="#fff3" stroke="#222" stroke-width="2.4"/><circle cx="70" cy="62" r="9" fill="#fff3" stroke="#222" stroke-width="2.4"/><path d="M59 61h2M41 60L35 58M79 60L85 58" stroke="#222" stroke-width="2.4" fill="none"/>`;
+else if(ac==='a_sonne')gl=`<rect x="39" y="55" width="19" height="13" rx="5" fill="#15151b"/><rect x="62" y="55" width="19" height="13" rx="5" fill="#15151b"/><path d="M58 59h4M39 58L34 57M81 58L86 57" stroke="#15151b" stroke-width="2.4"/><path d="M43 58l6 0" stroke="#fff" stroke-width="1.6" opacity=".5"/>`;
+const eyes=(ac==='a_sonne')?'':`<circle cx="50" cy="62" r="2.8" fill="${dk}"/><circle cx="70" cy="62" r="2.8" fill="${dk}"/><circle cx="51" cy="61" r=".9" fill="#fff"/><circle cx="71" cy="61" r=".9" fill="#fff"/>`;
+return `<svg class="av" viewBox="0 0 120 150" width="${sz}" height="${Math.round(sz*1.25)}" role="img" aria-label="Dein Charakter" xmlns="http://www.w3.org/2000/svg">${body}${neck}${acc?'':''}${back}<ellipse cx="35" cy="64" rx="5" ry="7" fill="${sk}"/><ellipse cx="85" cy="64" rx="5" ry="7" fill="${sk}"/><ellipse cx="60" cy="62" rx="25" ry="29" fill="${sk}"/><path d="M42 53Q50 49 57 53M63 53Q70 49 78 53" stroke="${hs==='h_glatze'?'#5a3d26':hc}" stroke-width="2.6" fill="none" stroke-linecap="round"/>${eyes}<path d="M60 64q-3 8 0 9" fill="none" stroke="#0003" stroke-width="1.8" stroke-linecap="round"/><path d="M51 78Q60 85 69 78" fill="none" stroke="#7a3b3b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="44" cy="74" rx="4.5" ry="3" fill="#e8806e" opacity=".22"/><ellipse cx="76" cy="74" rx="4.5" ry="3" fill="#e8806e" opacity=".22"/>${front}${gl}${acc}</svg>`}
+function meCard(){return `<button type="button" id="me" class="me" aria-label="Charakter im Shop anpassen"><span class="avf">${avatar(78)}</span><span class="met"><small>Dein Charakter</small><b>Frisur, Kleidung &amp; mehr</b><em>Im Shop anpassen ›</em></span></button>`}
+function pre(){return `<div class="pre"><span class="avf">${avatar(58)}</span>${wallet()}</div>`}
 const titel=()=>{const i=ITEMS.find(x=>x[0]===P.titel);return i?`<span class="chip">${i[1]} ${i[2].replace('Titel: ','')}</span><br>`:''};
 const MET=[['Bronze','🥉',1,'#e9a066','#a85f24'],['Silber','🥈',4,'#f1f5ff','#98a5bf'],['Gold','🥇',9,'#fff0b8','#d99612'],['Platin','💠',16,'#b9f7ef','#3fb7ab'],['Diamant','💎',26,'#cfeaff','#4a9be8'],['Meister','👑',40,'#e6d2ff','#8a5be0'],['Großmeister','🏆',60,'#ffc4d3','#e0436f'],['Legende','🌟',90,'#ffe2a0','#ff7a1a']];
 function xp(){if(P.xp==null){P.xp=(P.rounds||0)*70+Object.keys(P.ach||{}).length*30;save()}return P.xp}
@@ -686,18 +761,18 @@ el(`<div class="k">Sicherung</div><h2>Fortschritt sichern</h2><p>Dein Fortschrit
 const cb=btn('📋 Code kopieren',()=>{const t=document.getElementById('sc');t.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}try{navigator.clipboard&&navigator.clipboard.writeText(code).catch(()=>{})}catch(x){}cb.textContent='✅ Kopiert'});
 app.insertAdjacentHTML('beforeend','<div class="box"><div class="k">Code einlesen</div><textarea id="ic" class="code" rows="3" placeholder="KZ1-…" aria-label="Sicherungscode einfügen"></textarea><p id="ie" class="err" role="alert" hidden>Dieser Code passt nicht. Bitte kopiere ihn ganz.</p></div>');
 let sure=false;const lb=btn('⬇️ Fortschritt laden',()=>{const raw=document.getElementById('ic').value.trim(),er=document.getElementById('ie');let d;try{if(!raw.startsWith('KZ1-'))throw 0;d=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));if(!d||typeof d.pts!=='number'||typeof d.inv!=='object'||typeof d.own!=='object')throw 0}catch(x){er.hidden=false;return}er.hidden=true;
-if(!sure){sure=true;lb.textContent='Sicher? Dein jetziger Stand wird ersetzt. Nochmal tippen.';return}P={pts:100,inv:{},own:{},skin:'',bg:'',titel:'',ach:{},best:0,runs:0,...d};save();setSkin();menu()});
+if(!sure){sure=true;lb.textContent='Sicher? Dein jetziger Stand wird ersetzt. Nochmal tippen.';return}P={pts:100,inv:{},own:{},skin:'',bg:'',titel:'',hair:'',hcol:'',cloth:'',acc:'',tone:'',ach:{},best:0,runs:0,...d};save();setSkin();menu()});
 btn('Zurück',menu)}
-function menu(){S=null;el(hero()+rankCard()+saveNote()+wallet()+`<p style="text-align:center">Bestleistung: <b>${P.best}</b> Punkte · Gespielte Runden: <b>${P.rounds}</b></p>`);
-runTile();tabbar('')}
+function menu(){S=null;el(hero()+meCard()+rankCard()+saveNote()+wallet()+`<p style="text-align:center">Bestleistung: <b>${P.best}</b> Punkte · Gespielte Runden: <b>${P.rounds}</b></p>`);
+document.getElementById('me').onclick=()=>shop();runTile();tabbar('m')}
 function play(){if(!P.tut){P.tut=1;save();tutorial(0,true)}else start()}
 function tabbar(a){document.querySelector('.tabs')?.remove();const n=document.createElement('nav');n.className='tabs';n.setAttribute('aria-label','Hauptnavigation');
-[['e','🏅','Erfolge',()=>achs()],['s','🛒','Shop',()=>shop()],['p','▶','Spielen',play],['i','🎯','Infos',()=>infos()],['o','⚙️','Optionen',()=>settings()]].forEach(([k,ic,t,f])=>{const b=document.createElement('button');b.type='button';b.className='tab'+(k==='p'?' mid':'')+(k===a?' on':'');b.innerHTML=`<span aria-hidden="true">${ic}</span><b>${t}</b>`;if(k===a)b.setAttribute('aria-current','page');b.onclick=()=>f();n.appendChild(b)});document.body.appendChild(n);document.documentElement.setAttribute('data-tabs','')}
-function infos(){el(`<div class="k">Infos</div><h2>So funktioniert's</h2><div class="box ziel"><div class="k">Das Ziel des Spiels</div><h2>Werde wiedergewählt!</h2><p>Du übernimmst das Kanzleramt und regierst 8 Halbjahre. Triff kluge Entscheidungen und gewinne am Ende die Bundestagswahl.</p><p>⚠️ Fällt <b>Zustimmung</b>, <b>Haushalt</b> oder <b>Demokratie</b> auf 0, hast du verloren. Achte auch auf den <b>Koalitionsfrieden</b>.</p></div><div class="k" style="margin-top:18px">Punkte</div><h2>So bekommst du Punkte</h2><div class="box" style="font-size:1.15rem"><p>🏛️ Bleib lange im Amt.</p><p>❤️ Kümmere dich gut um dein Land.</p><p>🏆 Gewinne die Wiederwahl.</p><p>🧠 Beantworte die Quizfragen richtig.</p><p><b>🔥 Je schwerer der Modus, desto mehr Punkte!</b></p></div><div class="box"><p>🟢 Leicht: Punkte ⭐<br>🟡 Normal: mehr Punkte ⭐⭐<br>🔴 Schwer: die meisten Punkte ⭐⭐⭐</p></div>`);btn('📖 Tutorial ansehen',()=>tutorial(0,false),'Die Regeln noch einmal erklärt').classList.add('tile');tabbar('i')}
+[['m','🏠','Menü',()=>menu()],['e','🏅','Erfolge',()=>achs()],['p','▶','Spielen',play],['s','🛒','Shop',()=>shop()],['o','⚙️','Optionen',()=>settings()]].forEach(([k,ic,t,f])=>{const b=document.createElement('button');b.type='button';b.className='tab'+(k==='p'?' mid':'')+(k===a?' on':'');b.innerHTML=`<span aria-hidden="true">${ic}</span><b>${t}</b>`;if(k===a)b.setAttribute('aria-current','page');b.onclick=()=>f();n.appendChild(b)});document.body.appendChild(n);document.documentElement.setAttribute('data-tabs','')}
+function infos(){el(`<div class="k">Infos</div><h2>So funktioniert's</h2><div class="box ziel"><div class="k">Das Ziel des Spiels</div><h2>Werde wiedergewählt!</h2><p>Du übernimmst das Kanzleramt und regierst 8 Halbjahre. Triff kluge Entscheidungen und gewinne am Ende die Bundestagswahl.</p><p>⚠️ Fällt <b>Zustimmung</b>, <b>Haushalt</b> oder <b>Demokratie</b> auf 0, hast du verloren. Achte auch auf den <b>Koalitionsfrieden</b>.</p></div><div class="k" style="margin-top:18px">Punkte</div><h2>So bekommst du Punkte</h2><div class="box" style="font-size:1.15rem"><p>🏛️ Bleib lange im Amt.</p><p>❤️ Kümmere dich gut um dein Land.</p><p>🏆 Gewinne die Wiederwahl.</p><p>🧠 Beantworte die Quizfragen richtig.</p><p><b>🔥 Je schwerer der Modus, desto mehr Punkte!</b></p></div><div class="box"><p>🟢 Leicht: Punkte ⭐<br>🟡 Normal: mehr Punkte ⭐⭐<br>🔴 Schwer: die meisten Punkte ⭐⭐⭐</p></div>`);btn('📖 Tutorial ansehen',()=>tutorial(0,false),'Die Regeln noch einmal erklärt').classList.add('tile');tabbar('o')}
 function settings(){const v0=Math.round(getVol()*100);el(`<div class="k">Optionen</div><h2>Einstellungen</h2><div class="pvbox sv"><div class="pvt"><label for="pv" class="k">Lautstärke</label><output id="po"></output></div><div class="pvr"><span id="pi" aria-hidden="true"></span><input id="pv" type="range" min="0" max="100" step="5" value="${v0}" aria-label="Lautstärke"><span aria-hidden="true">🔊</span></div></div>`);
 const pv=document.getElementById('pv'),po=document.getElementById('po'),pi=document.getElementById('pi');const show=()=>{const v=+pv.value;pv.style.setProperty('--p',v+'%');po.innerHTML=v?v+'<small>%</small>':'<small>aus</small>';pi.textContent=v===0?'🔇':v<40?'🔈':v<75?'🔉':'🔊'};
 show();pv.oninput=()=>{setVol(+pv.value/100);show()};pv.onchange=()=>snd('ok');
-btn('💾 Sichern & Laden',sicherung,'Fortschritt mitnehmen').classList.add('tile');btn('📖 Tutorial ansehen',()=>tutorial(0,false),'Die Regeln noch einmal erklärt').classList.add('tile');tabbar('o')}
+btn('🎯 Infos & Punkte',infos,'Ziel des Spiels und Punkte').classList.add('tile');btn('💾 Sichern & Laden',sicherung,'Fortschritt mitnehmen').classList.add('tile');btn('📖 Tutorial ansehen',()=>tutorial(0,false),'Die Regeln noch einmal erklärt').classList.add('tile');tabbar('o')}
 (function(){const a=achs,s=shop;achs=function(){a();tabbar('e')};shop=function(y){s(y);tabbar('s')}})();
 function tutorial(n,first){const P_=[['🎯','Das Ziel','<p>Du bist Kanzlerin oder Kanzler und regierst <b>8 Halbjahre</b> (in der Schnellen Runde 4).</p><p>Am Ende kommt die <b>Bundestagswahl</b>. Gewinne sie, dann wirst du wiedergewählt!</p>'],
 ['⚖️','Entscheiden','<p>In jeder Runde passiert etwas im Land. Du wählst <b>eine von drei Antworten</b> und bestätigst sie.</p><p>Jede Antwort verändert vier Werte:<br>👍 Zustimmung · 🤝 Koalitionsfrieden<br>💰 Haushalt · 🏛️ Demokratie</p>'],
@@ -719,10 +794,10 @@ function leave(){if(!S)return;if(S.i<1){S=null;return menu()}S.leaving=true;
 el(`<div class="k">Runde beenden?</div><h2>Zum Hauptmenü?</h2><div class="box"><p>Deine Runde endet jetzt. Du bekommst <b>Punkte für den Fortschritt</b>, den du bis hierher geschafft hast (nur ohne den Bonus für die Wiederwahl).</p><p>Bisher: <b>${S.i} von ${S.N} Halbjahren</b>.</p></div>`);
 btn('✅ Ja, Punkte holen',()=>{S.left=true;S.res={win:false,r:null};el('<div class="k">Runde beendet</div><h2>Dein Zwischenergebnis</h2>');award(false);btn('🏠 Zum Hauptmenü',menu)});
 btn('↩ Weiter spielen',()=>{S.leaving=false;turn()})}
-function shop(y){el(`<div class="k">Shop</div><h2>Gib deine Punkte aus</h2>${wallet()}`);
-[['j','Joker (je einmal einsetzbar)'],['p','Dauerhafte Vorteile'],['s','Farben'],['b','Hintergründe'],['t','Titel']].forEach(g=>{const h=document.createElement('h2');h.textContent=g[1];app.appendChild(h);
-ITEMS.filter(i=>i[5]===g[0]).forEach(([id,ic,name,text,price,type])=>{const owned=P.own[id],slot={s:'skin',b:'bg',t:'titel'}[type],active=slot&&P[slot]===id;
-const label=type==='j'?`${price} 🪙 · Besitz: ${P.inv[id]||0}`:owned?(slot?(active?'Aktiv · antippen zum Ausschalten':'Gekauft · antippen zum Aktivieren'):'Gekauft ✓'):`${price} 🪙`;
+function shop(y){el(`<div class="k">Shop</div><h2>Gib deine Punkte aus</h2>${pre()}`);
+[['j','Joker (je einmal einsetzbar)'],['p','Dauerhafte Vorteile'],['h','Frisuren'],['c','Haarfarben'],['k','Kleidung'],['a','Zubehör'],['f','Hautton'],['s','Farben'],['b','Hintergründe'],['t','Titel']].forEach(g=>{const h=document.createElement('h2');h.textContent=g[1];app.appendChild(h);
+ITEMS.filter(i=>i[5]===g[0]).forEach(([id,ic,name,text,price,type])=>{const owned=P.own[id],slot={s:'skin',b:'bg',t:'titel',h:'hair',c:'hcol',k:'cloth',a:'acc',f:'tone'}[type],active=slot&&P[slot]===id;
+const label=!price&&!owned?'Gratis':type==='j'?`${price} 🪙 · Besitz: ${P.inv[id]||0}`:owned?(slot?(active?'Aktiv · antippen zum Ausschalten':'Gekauft · antippen zum Aktivieren'):'Gekauft ✓'):`${price} 🪙`;
 const b=btn(`<span class="ic">${ic}</span><span><b>${name}</b><small>${text}</small><em>${label}</em></span>`,()=>{const at=scrollY;
 if(slot&&owned){P[slot]=active?'':id}else{if(P.pts<price)return;P.pts-=price;if(type==='j')P.inv[id]=(P.inv[id]||0)+1;else{P.own[id]=1;if(slot)P[slot]=id}}
 save();setSkin();shop(at);stamp(slot&&owned?'GEÄNDERT':'GEKAUFT')});
@@ -897,7 +972,7 @@ if(S.asked)marks.push(['Grundgesetz-Wissen',[6,4,2,1][Math.round(S.right/S.asked
 const avg=marks.reduce((a,m)=>a+m[1],0)/marks.length+(won?0:.5);
 const t=[];if(S.d>=75)t.push(g('Hüter der Verfassung','Hüterin der Verfassung'));if(S.h>=65)t.push('Sparfuchs');if(S.z>=65)t.push(g('Liebling des Volkes','Liebling der Nation'));if(S.k>=70)t.push(g('Brückenbauer','Brückenbauerin'));if(S.asked&&S.right===S.asked)t.push('Grundgesetz-Profi');if(won&&S.lv==='s')t.push(g('Meister der Krisen','Meisterin der Krisen'));if(!t.length)t.push(won?'Solide im Amt':'Um eine Erfahrung reicher');S.card={avg:Math.min(6,avg),t:t.slice()};
 const box=document.createElement('div');box.className='news';box.style.marginTop='14px';
-box.innerHTML=`<b class="m">ABSCHLUSSZEUGNIS</b><p>${S.term>1?S.term+'. Amtszeit · ':''}${titel()}${g('Bundeskanzler','Bundeskanzlerin')} <b>${S.name}</b> · ${LV[S.lv].n}${S.N<8?' · Schnell':''} · ${S.i} Halbjahre bearbeitet</p><table style="width:100%;border-collapse:collapse">${marks.map(m=>`<tr style="border-bottom:1px solid #0003"><td style="padding:5px 0">${m[0]}</td><td style="text-align:right"><b>${m[1]}</b></td></tr>`).join('')}</table><h2>Gesamtnote ${Math.min(6,avg).toFixed(1).replace('.',',')}</h2><p>${S.asked?`Quiz: ${S.right} von ${S.asked} richtig`:''}</p><p>${t.map(x=>`<span class="chip">🏅 ${x}</span>`).join('')}</p>${profil()}${S.log.length?`<p><b>Dein Rückblick</b></p><ol style="padding-left:20px">${S.log.map(l=>`<li>${l}</li>`).join('')}</ol>`:''}`;
+box.innerHTML=`<div class="avf zp">${avatar(84)}</div><b class="m">ABSCHLUSSZEUGNIS</b><p>${S.term>1?S.term+'. Amtszeit · ':''}${titel()}${g('Bundeskanzler','Bundeskanzlerin')} <b>${S.name}</b> · ${LV[S.lv].n}${S.N<8?' · Schnell':''} · ${S.i} Halbjahre bearbeitet</p><table style="width:100%;border-collapse:collapse">${marks.map(m=>`<tr style="border-bottom:1px solid #0003"><td style="padding:5px 0">${m[0]}</td><td style="text-align:right"><b>${m[1]}</b></td></tr>`).join('')}</table><h2>Gesamtnote ${Math.min(6,avg).toFixed(1).replace('.',',')}</h2><p>${S.asked?`Quiz: ${S.right} von ${S.asked} richtig`:''}</p><p>${t.map(x=>`<span class="chip">🏅 ${x}</span>`).join('')}</p>${profil()}${S.log.length?`<p><b>Dein Rückblick</b></p><ol style="padding-left:20px">${S.log.map(l=>`<li>${l}</li>`).join('')}</ol>`:''}`;
 app.insertBefore(box,app.querySelector('.cta'));prepCard();btn('📤 Sieger-Bild teilen',card,'Mit einem Tipp')}
 function turn(){if(!S)return;if(!S.N)S.N=8;if(S.z<=0||S.h<=0||S.d<=0)return end();if(S.k<30)return crisis();if(!S.log){S.log=[];S.late=[];S.quiz=spread(rnd(QUIZ));S.asked=0;S.right=0;S.hist=[S.z]}
 if(late())return;if(S.i>=S.N)return S.duel?election():duel();if((S.N<8?[2]:[2,4,6]).includes(S.i)&&S.quizAt!==S.i)return quiz();if(S.N>=8&&S.i===5&&S.pressAt!==(S.term||1)*10+S.i)return presse();
@@ -914,7 +989,7 @@ function crisis(){el(`<div class="k">Regierungskrise</div><h2>Die Koalition wack
 const opts=[['Neu verhandeln','Zugeständnisse kosten Geld und Zustimmung']];if(!S.trust)opts.push(['Vertrauensfrage stellen','Riskant, nur einmal möglich']);
 choose(opts,sel=>{if(!sel[0]){apply({k:30,z:-8,h:-7});return turn()}S.trust=true;if(Math.random()*70<S.z+S.k/2){apply({k:35,z:5});el('<h2>Vertrauen ausgesprochen</h2><p>Die Reihen schließen sich.</p>');btn('Weiterregieren',turn)}else{el('<h2>Vertrauen verweigert</h2><p>Der Bundespräsident kann auf deinen Vorschlag den Bundestag auflösen, und er tut es. Es gibt Neuwahlen.</p>');btn('Zur Neuwahl',election)}})}
 function election(){snd('roll');S.log=S.log||[];S.asked=S.asked||0;const weak=[S.z,S.d,S.h,S.k].filter(v=>v<35).length,r=Math.max(5,Math.min(48,Math.round(S.z*.3+S.d*.1+S.h*.1+S.k*.08-weak*3+{l:-9,n:0,s:8}[S.lv]+(Math.random()*8-4))));const win=r>=LV[S.lv].win+Math.min(8,2*Math.max(0,(S.term||1)-1));S.res={win,r};
-el(`<div class="icon">${win?'🏆':'📦'}</div><div class="k">Bundestagswahl · ${LV[S.lv].n}</div><h2>${win?'Wiedergewählt als stärkste Kraft':'Abgewählt'}</h2><p style="font-size:2.4rem;margin:.2em 0"><b>${r} %</b></p><p>${win?'Du erhältst den Auftrag, eine neue Regierung zu bilden.':'Du übergibst das Amt friedlich an die Nachfolge. Auch das ist Demokratie.'}</p>${stats()}${poll()}<div class="box gg">${S.d>=70?'Dein Vermächtnis: Du hast die Demokratie gestärkt.':S.d>=40?'Dein Vermächtnis: Die Institutionen haben gehalten.':'Dein Vermächtnis: Das Vertrauen in die Demokratie hat schwer gelitten.'}</div>`);if(win){const t=(S.term||1)+1;btn(`🔁 Weitermachen: ${t}. Amtszeit`,nextTerm,t===2?'Schwerer, aber 50 % mehr Punkte':'Schwerer, aber doppelte Punkte')}btn(win?'🏠 Aufhören und zum Hauptmenü':'🏠 Zum Hauptmenü',menu);report(win);award(win);if(win){confetti();fireworks();stamp('WIEDERWAHL')}else stamp('ABGEWÄHLT',true)}
+el(`<div class="icon pt"><span class="avf">${avatar(96)}</span><i>${win?'🏆':'📦'}</i></div><div class="k">Bundestagswahl · ${LV[S.lv].n}</div><h2>${win?'Wiedergewählt als stärkste Kraft':'Abgewählt'}</h2><p style="font-size:2.4rem;margin:.2em 0"><b>${r} %</b></p><p>${win?'Du erhältst den Auftrag, eine neue Regierung zu bilden.':'Du übergibst das Amt friedlich an die Nachfolge. Auch das ist Demokratie.'}</p>${stats()}${poll()}<div class="box gg">${S.d>=70?'Dein Vermächtnis: Du hast die Demokratie gestärkt.':S.d>=40?'Dein Vermächtnis: Die Institutionen haben gehalten.':'Dein Vermächtnis: Das Vertrauen in die Demokratie hat schwer gelitten.'}</div>`);if(win){const t=(S.term||1)+1;btn(`🔁 Weitermachen: ${t}. Amtszeit`,nextTerm,t===2?'Schwerer, aber 50 % mehr Punkte':'Schwerer, aber doppelte Punkte')}btn(win?'🏠 Aufhören und zum Hauptmenü':'🏠 Zum Hauptmenü',menu);report(win);award(win);if(win){confetti();fireworks();stamp('WIEDERWAHL')}else stamp('ABGEWÄHLT',true)}
 function end(){S.res={win:false,r:null};const why=S.d<=0?'Das Vertrauen in deine Treue zur Verfassung ist zerstört. Der Bundestag wählt eine Nachfolge.':S.h<=0?'Der Haushalt ist am Ende und deine Regierung zerbricht.':'Niemand steht mehr hinter dir. Du trittst zurück.';el(`<div class="icon">💥</div><div class="k">Ende der Amtszeit</div><h2>Du verlierst das Kanzleramt</h2><p>${why}</p>${stats()}`);btn('🏠 Zum Hauptmenü',menu);report(false);award(false)}
 // Auf Touch-Geräten bleibt :hover nach dem Wischen hängen, deshalb dort abschalten
 if(matchMedia('(hover: none)').matches||navigator.maxTouchPoints>0){const fix=list=>[...list].forEach(rule=>{if(rule.selectorText&&rule.selectorText.includes(':hover'))rule.selectorText=rule.selectorText.replace(/:hover/g,':not(*)');else if(rule.cssRules)fix(rule.cssRules)});[...document.styleSheets].forEach(sh=>{try{fix(sh.cssRules)}catch(x){}})}
